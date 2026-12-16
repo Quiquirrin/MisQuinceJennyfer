@@ -761,7 +761,7 @@ body{
     <p>Comparte tus mejores momentos de la noche</p>
   </div>
   <div class="gallery-wrap">
-    <p class="reveal">Escanea el código QR de tu mesa o toca el botón para compartir tus fotos de la fiesta. ¡Aparecerán aquí al momento para que todos las disfruten!</p>
+    <p class="reveal">Escanea el código QR de tu mesa o toca el botón para compartir tus fotos de la fiesta. ¡Aparecerán aquí en cuanto la familia las apruebe!</p>
     <div class="gal-upload reveal">
       <label class="gal-btn" for="galInput">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -1042,30 +1042,30 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
   d.addEventListener('click',function(e){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
 })();
 
-// Galería en vivo: los invitados suben fotos a Supabase y todos las ven
+// Galería en vivo: los invitados suben fotos, el administrador las aprueba y entonces se ven aquí
 (function(){
   const URL_SB='https://mybaaoekmwgnqklnqqhy.supabase.co';
   const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15YmFhb2VrbXdnbnFrbG5xcWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNzU4ODYsImV4cCI6MjExMDc1MTg4Nn0.I-q7IDyeXvNXnPgCrWe0tH65moB0XGeSrNihYRcy2lM';
-  const BUCKET='xv-jennyfer', CARPETA='fotos', MAX_FOTOS=10, LADO_MAX=1600;
+  const BUCKET='xv-jennyfer', MAX_FOTOS=10;
+  const GRANDE={lado:1920,calidad:.8}, MINI={lado:480,calidad:.7};
   const H={apikey:KEY,Authorization:'Bearer '+KEY};
   const grid=document.getElementById('galGrid'), vacio=document.getElementById('galEmpty');
   const input=document.getElementById('galInput'), estado=document.getElementById('galStatus');
   const boton=document.querySelector('.gal-btn');
   const lb=document.getElementById('galLightbox'), lbImg=document.getElementById('galLbImg');
   const vistas=new Set();
-  const publica=n=>URL_SB+'/storage/v1/object/public/'+BUCKET+'/'+CARPETA+'/'+encodeURIComponent(n);
+  const publica=ruta=>URL_SB+'/storage/v1/object/public/'+BUCKET+'/'+ruta;
 
   function pintar(lista,alFrente){
-    const nuevas=lista.filter(o=>o.name&&!o.name.startsWith('.')&&!vistas.has(o.name));
-    nuevas.forEach(o=>{
-      vistas.add(o.name);
+    lista.filter(f=>!vistas.has(f.id)).forEach(f=>{
+      vistas.add(f.id);
       const b=document.createElement('button');
       b.type='button';
       if(alFrente)b.className='nueva';
       const img=document.createElement('img');
-      img.loading='lazy';img.alt='Foto de la fiesta';img.src=publica(o.name);
+      img.loading='lazy';img.alt='Foto de la fiesta';img.src=publica(f.mini);
       b.appendChild(img);
-      b.addEventListener('click',()=>{lbImg.src=img.src;lb.showModal()});
+      b.addEventListener('click',()=>{lbImg.src=publica(f.grande);lb.showModal()});
       alFrente?grid.prepend(b):grid.appendChild(b);
     });
     vacio.style.display=vistas.size?'none':'';
@@ -1073,56 +1073,61 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
 
   async function cargar(primera){
     try{
-      const r=await fetch(URL_SB+'/storage/v1/object/list/'+BUCKET,{method:'POST',
-        headers:Object.assign({'Content-Type':'application/json'},H),
-        body:JSON.stringify({prefix:CARPETA,limit:1000,offset:0,sortBy:{column:'created_at',order:'desc'}})});
+      const r=await fetch(URL_SB+'/rest/v1/xv_fotos?select=id,grande,mini&estado=eq.aprobada&order=created_at.desc&limit=1000',{headers:H});
       if(!r.ok)return;
       const lista=await r.json();
-      if(primera)pintar(lista,false);else pintar(lista.slice().reverse(),true);
+      primera?pintar(lista,false):pintar(lista.slice().reverse(),true);
     }catch(e){}
   }
 
-  // Reduce la foto en el celular antes de subirla, para que suba y cargue rápido
-  async function reducir(file){
-    try{
-      const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
-      const k=Math.min(1,LADO_MAX/Math.max(bmp.width,bmp.height));
-      const c=document.createElement('canvas');
-      c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
-      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-      const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.82));
-      if(blob)return blob;
-    }catch(e){}
-    return /^image\/(jpeg|png|webp)$/.test(file.type)?file:null;
+  // Hace una versión reducida de la foto (WebP si el celular lo permite, si no JPEG)
+  async function version(bmp,{lado,calidad}){
+    const k=Math.min(1,lado/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');
+    c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    let blob=await new Promise(res=>c.toBlob(res,'image/webp',calidad));
+    if(!blob||blob.type!=='image/webp')blob=await new Promise(res=>c.toBlob(res,'image/jpeg',calidad));
+    return blob;
   }
 
-  function nombre(){
-    const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
-    return Date.now()+'-'+id+'.jpg';
+  async function subirArchivo(ruta,blob){
+    const r=await fetch(URL_SB+'/storage/v1/object/'+BUCKET+'/'+ruta,{method:'POST',
+      headers:Object.assign({'Content-Type':blob.type,'x-upsert':'false'},H),body:blob});
+    if(!r.ok)throw new Error('subida');
+  }
+
+  async function subirFoto(file){
+    const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const g=await version(bmp,GRANDE), m=await version(bmp,MINI);
+    if(!g||!m)throw new Error('formato');
+    const id=Date.now()+'-'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2));
+    const ext=b=>b.type==='image/webp'?'webp':'jpg';
+    const grande='fotos/'+id+'.'+ext(g), mini='fotos/'+id+'_m.'+ext(m);
+    await subirArchivo(grande,g);
+    await subirArchivo(mini,m);
+    const r=await fetch(URL_SB+'/rest/v1/xv_fotos',{method:'POST',
+      headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),
+      body:JSON.stringify({grande,mini})});
+    if(!r.ok)throw new Error('registro');
   }
 
   input.addEventListener('change',async function(){
     let files=[...input.files];input.value='';
     if(!files.length)return;
-    if(files.length>MAX_FOTOS){files=files.slice(0,MAX_FOTOS);}
+    const recortadas=files.length>MAX_FOTOS;
+    files=files.slice(0,MAX_FOTOS);
     boton.classList.add('busy');
     let ok=0;
     for(let i=0;i<files.length;i++){
       estado.textContent='Subiendo '+(i+1)+' de '+files.length+'…';
-      const blob=await reducir(files[i]);
-      if(!blob)continue;
-      try{
-        const r=await fetch(URL_SB+'/storage/v1/object/'+BUCKET+'/'+CARPETA+'/'+nombre(),{method:'POST',
-          headers:Object.assign({'Content-Type':blob.type||'image/jpeg','x-upsert':'false'},H),body:blob});
-        if(r.ok)ok++;
-      }catch(e){}
+      try{await subirFoto(files[i]);ok++}catch(e){}
     }
     boton.classList.remove('busy');
-    if(ok===files.length)estado.textContent=ok===1?'¡Gracias! Tu foto ya está en la galería.':'¡Gracias! Tus '+ok+' fotos ya están en la galería.';
+    if(ok===files.length)estado.textContent=(ok===1?'¡Gracias! Tu foto se recibió':'¡Gracias! Tus '+ok+' fotos se recibieron')+' y aparecerá en la galería en cuanto la familia la apruebe.';
     else if(ok>0)estado.textContent='Se subieron '+ok+' de '+files.length+' fotos. Intenta de nuevo con las que faltan.';
     else estado.textContent='No se pudo subir. Revisa tu conexión e inténtalo otra vez.';
-    if(files.length===MAX_FOTOS&&ok)estado.textContent+=' (Máximo '+MAX_FOTOS+' por vez.)';
-    cargar(false);
+    if(recortadas&&ok)estado.textContent+=' (Máximo '+MAX_FOTOS+' por vez.)';
   });
 
   document.getElementById('galLbClose').addEventListener('click',()=>lb.close());

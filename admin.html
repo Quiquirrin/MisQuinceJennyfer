@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aprobar fotos — XV Jennyfer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--plum:#2D1B2E;--plum-mid:#3E2840;--wine:#6B2D4A;--blush:#E8CFC5;--champagne:#D4B896;--soft:rgba(255,255,255,.65)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--plum);color:#fff;min-height:100vh;padding:1.5rem 1rem 4rem}
+h1{font-family:'Cinzel',serif;font-weight:400;text-align:center;font-size:1.4rem;letter-spacing:.04em}
+.sub{text-align:center;color:var(--blush);font-size:.8rem;margin:.3rem 0 1.5rem}
+.login{max-width:320px;margin:3rem auto;text-align:center}
+.login input{width:100%;padding:.8rem 1rem;border-radius:999px;border:1px solid rgba(212,184,150,.4);background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:center;letter-spacing:.1em}
+.login input:focus{outline:none;border-color:var(--champagne)}
+.btn{display:inline-block;border:none;border-radius:999px;padding:.7rem 1.4rem;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer}
+.btn-oro{background:var(--champagne);color:var(--plum)}
+.btn-ok{background:#2f7d4f;color:#fff}
+.btn-no{background:rgba(255,255,255,.1);color:#fff}
+.login .btn{margin-top:1rem;width:100%}
+.err{color:#ffb4b4;font-size:.8rem;min-height:1.2em;margin-top:.8rem}
+.tabs{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid rgba(212,184,150,.35);color:var(--soft);border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.78rem;cursor:pointer}
+.tabs button.on{background:var(--champagne);color:var(--plum);border-color:var(--champagne)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;max-width:900px;margin:0 auto}
+.card{background:rgba(255,255,255,.05);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in;background:rgba(255,255,255,.04)}
+.card .acc{display:flex;gap:.4rem;padding:.5rem}
+.card .acc .btn{flex:1;padding:.55rem .4rem;font-size:.78rem}
+.card .fecha{font-size:.68rem;color:var(--soft);padding:.4rem .6rem 0}
+.vacio{text-align:center;color:var(--soft);font-size:.9rem;padding:3rem 0}
+.top{display:flex;justify-content:flex-end;max-width:900px;margin:0 auto .5rem}
+.top button{background:none;border:none;color:var(--soft);font:inherit;font-size:.75rem;cursor:pointer;text-decoration:underline}
+dialog{margin:auto;border:none;background:transparent;padding:0}
+dialog::backdrop{background:rgba(10,6,10,.92)}
+dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<h1>Galería XV Jennyfer</h1>
+<p class="sub">Aprobar fotos de los invitados</p>
+
+<form class="login" id="login">
+  <input type="password" id="clave" placeholder="Clave de acceso" autocomplete="current-password" required>
+  <button class="btn btn-oro" type="submit">Entrar</button>
+  <p class="err" id="err"></p>
+</form>
+
+<main id="panel" class="hide">
+  <div class="top"><button type="button" id="salir">Salir</button></div>
+  <div class="tabs">
+    <button type="button" data-ver="pendiente" class="on">Pendientes</button>
+    <button type="button" data-ver="aprobada">Aprobadas</button>
+    <button type="button" data-ver="rechazada">Rechazadas</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="vacio hide" id="vacio"></p>
+</main>
+
+<dialog id="dlg"><img id="dlgImg" alt="Foto en grande"></dialog>
+
+<script>
+(function(){
+  const URL_SB='https://mybaaoekmwgnqklnqqhy.supabase.co';
+  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15YmFhb2VrbXdnbnFrbG5xcWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNzU4ODYsImV4cCI6MjExMDc1MTg4Nn0.I-q7IDyeXvNXnPgCrWe0tH65moB0XGeSrNihYRcy2lM';
+  const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+  const publica=r=>URL_SB+'/storage/v1/object/public/xv-jennyfer/'+r;
+  const $=id=>document.getElementById(id);
+  let clave=localStorage.getItem('xvClave')||'', ver='pendiente';
+  const VACIO={pendiente:'No hay fotos por aprobar. Esta lista se actualiza sola.',aprobada:'Todavía no has aprobado fotos.',rechazada:'No hay fotos rechazadas.'};
+  const ACCIONES={
+    pendiente:[['✓ Aprobar','btn-ok','aprobada'],['✗ Rechazar','btn-no','rechazada']],
+    aprobada:[['Quitar de la galería','btn-no','rechazada']],
+    rechazada:[['✓ Aprobar','btn-ok','aprobada']]
+  };
+
+  async function rpc(fn,body){
+    const r=await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||'error');}
+    return r.status===204?null:r.json();
+  }
+
+  async function cargar(){
+    let lista;
+    try{lista=await rpc('xv_admin_lista',{clave,ver});}
+    catch(e){if(/clave/.test(e.message)){salir('Clave incorrecta.');}return;}
+    $('login').classList.add('hide');$('panel').classList.remove('hide');
+    const grid=$('grid');grid.innerHTML='';
+    $('vacio').textContent=VACIO[ver];$('vacio').classList.toggle('hide',lista.length>0);
+    lista.forEach(f=>{
+      const c=document.createElement('div');c.className='card';
+      const img=document.createElement('img');img.src=publica(f.mini);img.loading='lazy';img.alt='Foto';
+      img.onclick=()=>{$('dlgImg').src=publica(f.grande);$('dlg').showModal()};
+      const fe=document.createElement('p');fe.className='fecha';
+      fe.textContent=new Date(f.created_at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+      const acc=document.createElement('div');acc.className='acc';
+      ACCIONES[ver].forEach(([txt,cls,nuevo])=>{
+        const b=document.createElement('button');b.type='button';b.className='btn '+cls;b.textContent=txt;
+        b.onclick=async()=>{b.disabled=true;
+          try{await rpc('xv_admin_moderar',{clave,foto:f.id,nuevo_estado:nuevo});c.remove();
+            if(!grid.children.length)$('vacio').classList.remove('hide');}
+          catch(e){b.disabled=false;alertaSuave(c);}
+        };
+        acc.appendChild(b);
+      });
+      c.append(img,fe,acc);grid.appendChild(c);
+    });
+  }
+  function alertaSuave(c){c.style.outline='2px solid #ffb4b4';setTimeout(()=>c.style.outline='',1500)}
+
+  function salir(msg){
+    clave='';localStorage.removeItem('xvClave');
+    $('panel').classList.add('hide');$('login').classList.remove('hide');$('err').textContent=msg||'';
+  }
+
+  $('login').addEventListener('submit',e=>{
+    e.preventDefault();clave=$('clave').value.trim();$('err').textContent='';
+    localStorage.setItem('xvClave',clave);cargar();
+  });
+  $('salir').onclick=()=>salir();
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');ver=b.dataset.ver;cargar();
+  });
+  $('dlg').addEventListener('click',()=>$('dlg').close());
+
+  if(clave)cargar();
+  setInterval(()=>{if(clave&&ver==='pendiente'&&!document.hidden&&!$('dlg').open)cargar()},15000);
+})();
+</script>
+</body>
+</html>
