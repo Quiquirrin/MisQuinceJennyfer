@@ -634,10 +634,21 @@ body{
 /* ══════════ MÁS EFECTOS ══════════ */
 /* Portada de entrada: "toca para abrir" */
 .intro{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.intro-half{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(ellipse at 100% 50%,#3E2840,#2D1B2E 70%);
+.intro-half{position:absolute;top:0;bottom:0;background:radial-gradient(ellipse at 100% 50%,#3E2840,#2D1B2E 70%);
   transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
-.intro-half.l{left:0;border-right:1px solid rgba(212,184,150,.5)}
-.intro-half.r{right:0;transform:scaleX(1);background:radial-gradient(ellipse at 0% 50%,#3E2840,#2D1B2E 70%);border-left:1px solid rgba(212,184,150,.5)}
+.intro-half.l{left:0;right:50%;margin-right:-1px}
+.intro-half.r{left:50%;right:0;background:radial-gradient(ellipse at 0% 50%,#3E2840,#2D1B2E 70%)}
+/* Línea dorada central: doble filo que se desvanece en los extremos, con adornos */
+.intro-linea{position:absolute;top:0;bottom:0;left:50%;width:9px;transform:translateX(-50%);z-index:1;pointer-events:none;transition:opacity .45s ease}
+.intro-linea b{position:absolute;left:0;right:0;
+  background:linear-gradient(90deg,#E9D3AE 0 1px,transparent 1px 8px,rgba(233,211,174,.55) 8px 9px)}
+.intro-linea b.arriba{top:3%;bottom:calc(50% + 108px);-webkit-mask:linear-gradient(180deg,transparent,#000 40%);mask:linear-gradient(180deg,transparent,#000 40%)}
+.intro-linea b.abajo{top:calc(50% + 118px);bottom:3%;-webkit-mask:linear-gradient(0deg,transparent,#000 40%);mask:linear-gradient(0deg,transparent,#000 40%)}
+.intro-linea i{position:absolute;left:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);
+  background:#2D1B2E;border:1px solid #D4B896;box-shadow:0 0 8px rgba(212,184,150,.45)}
+.intro-linea i::after{content:'';position:absolute;inset:2px;background:#D4B896}
+.intro-linea i.a{bottom:calc(50% + 108px);transform:translate(-50%,50%) rotate(45deg)}.intro-linea i.b{top:calc(50% + 118px)}
+.intro.abierta .intro-linea{opacity:0}
 .intro.abierta .intro-half.l{transform:translateX(-101%)}
 .intro.abierta .intro-half.r{transform:translateX(101%)}
 .intro-center{position:relative;z-index:2;text-align:center;color:#fff;transition:opacity .5s ease,transform .6s ease}
@@ -1218,7 +1229,7 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
   if(!reducir&&!location.hash){
     const intro=document.createElement('div');
     intro.className='intro';intro.setAttribute('role','button');intro.setAttribute('aria-label','Abrir invitación');intro.tabIndex=0;
-    intro.innerHTML='<div class="intro-half l"></div><div class="intro-half r"></div>'+
+    intro.innerHTML='<div class="intro-half l"></div><div class="intro-half r"></div><div class="intro-linea"><b class="arriba"></b><b class="abajo"></b><i class="a"></i><i class="b"></i></div>'+
       '<div class="intro-center"><div class="intro-sello"><span>J</span></div>'+
       '<p class="intro-nombre">Mis XV Años</p><p class="intro-toca">Toca para abrir</p></div>';
     document.body.appendChild(intro);document.body.classList.add('intro-activa');
