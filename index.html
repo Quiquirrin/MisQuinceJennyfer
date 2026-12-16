@@ -753,6 +753,14 @@ body.intro-activa{overflow:hidden}
   background:linear-gradient(110deg,#D4B896 0%,#D4B896 40%,#FBF1DF 50%,#D4B896 60%,#D4B896 100%);background-size:300% 100%;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   opacity:0;animation:fadeIn 1s 1.8s ease-out forwards,goldSweep 6s 3s ease-in-out infinite}
+
+/* Contador: los cuatro cuadros en una sola fila en celular */
+@media(max-width:520px){
+  .cd2{gap:.5rem;flex-wrap:nowrap}
+  .cd2-block{min-width:0;flex:1 1 0;max-width:78px;padding:.8rem .2rem}
+  .cd2-num{font-size:clamp(1.5rem,8vw,2rem)}
+  .cd2-unit{font-size:.62rem}
+}
 </style>
 </head>
 <body>
@@ -785,7 +793,7 @@ body.intro-activa{overflow:hidden}
 </section>
 
 <!-- Invitation -->
-<div class="wave-divider wave-divider--light"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40Z"/></svg></div>
+<div class="wave-divider wave-divider--light" style="background:var(--plum)"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40Z"/></svg></div>
 
 <section class="section">
   <div class="invite-card reveal">
@@ -844,7 +852,7 @@ body.intro-activa{overflow:hidden}
 </section>
 
 <!-- Countdown Section -->
-<div class="wave-divider wave-divider--tinted"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40Z"/></svg></div>
+<div class="wave-divider wave-divider--tinted" style="background:var(--plum);margin-top:-1px"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40Z"/></svg></div>
 
 <section class="section section--tinted">
   <div class="countdown-section reveal">
