@@ -36,6 +36,9 @@ h1{font-family:'Cinzel',serif;font-weight:400;text-align:center;font-size:1.4rem
 dialog{margin:auto;border:none;background:transparent;padding:0}
 dialog::backdrop{background:rgba(10,6,10,.92)}
 dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
+.descarga{text-align:center;max-width:900px;margin:0 auto 1.4rem}
+.descarga .btn:disabled{opacity:.6}
+.zip-estado{font-size:.75rem;color:var(--soft);margin-top:.6rem;line-height:1.5}
 .hide{display:none!important}
 </style>
 </head>
@@ -51,6 +54,10 @@ dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
 
 <main id="panel" class="hide">
   <div class="top"><button type="button" id="salir">Salir</button></div>
+  <div class="descarga">
+    <button type="button" class="btn btn-oro" id="zipBtn">⬇ Descargar fotos aprobadas (.zip)</button>
+    <p class="zip-estado" id="zipEstado">Para la familia: baja todas las fotos aprobadas en tamaño grande. Mejor hazlo desde una computadora.</p>
+  </div>
   <div class="tabs">
     <button type="button" data-ver="pendiente" class="on">Pendientes</button>
     <button type="button" data-ver="aprobada">Aprobadas</button>
@@ -126,6 +133,65 @@ dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
     b.classList.add('on');ver=b.dataset.ver;cargar();
   });
   $('dlg').addEventListener('click',()=>$('dlg').close());
+
+
+  // ── Descargar fotos aprobadas en .zip (se arma en el navegador, sin compresión: las fotos ya vienen comprimidas)
+  const POR_ZIP=400; // fotos por archivo, para no saturar la memoria del dispositivo
+  const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+  function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+  function armarZip(archivos){
+    const partes=[],central=[];let off=0;const enc=new TextEncoder();
+    const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+    archivos.forEach(({nombre,datos})=>{
+      const n=enc.encode(nombre),crc=crc32(datos),len=datos.length;
+      const h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+      h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,len,true);h.setUint32(22,len,true);
+      h.setUint16(26,n.length,true);h.setUint16(28,0,true);
+      partes.push(h.buffer,n,datos);
+      const c=new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+      c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,len,true);c.setUint32(24,len,true);
+      c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+      central.push(c.buffer,n);
+      off+=30+n.length+len;
+    });
+    const tam=central.reduce((a,b)=>a+(b.byteLength!==undefined?b.byteLength:b.length),0);
+    const e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,archivos.length,true);e.setUint16(10,archivos.length,true);
+    e.setUint32(12,tam,true);e.setUint32(16,off,true);
+    return new Blob([...partes,...central,e.buffer],{type:'application/zip'});
+  }
+  function bajar(blob,nombre){
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }
+  $('zipBtn').onclick=async()=>{
+    const btn=$('zipBtn'),est=$('zipEstado');
+    let lista;
+    try{lista=await rpc('xv_admin_lista',{clave,ver:'aprobada'});}catch(e){est.textContent='No se pudo obtener la lista. Intenta de nuevo.';return}
+    if(!lista.length){est.textContent='Todavía no hay fotos aprobadas.';return}
+    lista.reverse(); // de la más antigua a la más reciente
+    btn.disabled=true;
+    const total=lista.length,nZips=Math.ceil(total/POR_ZIP);let fallas=0;
+    for(let z=0;z<nZips;z++){
+      const grupo=lista.slice(z*POR_ZIP,(z+1)*POR_ZIP),archivos=[];
+      for(let i=0;i<grupo.length;i++){
+        const num=z*POR_ZIP+i+1;
+        est.textContent='Descargando foto '+num+' de '+total+'…';
+        try{
+          const r=await fetch(publica(grupo[i].grande));if(!r.ok)throw 0;
+          const datos=new Uint8Array(await r.arrayBuffer());
+          const ext=grupo[i].grande.split('.').pop();
+          archivos.push({nombre:'XV-Jennyfer-'+String(num).padStart(4,'0')+'.'+ext,datos});
+        }catch(e){fallas++}
+      }
+      est.textContent='Armando el archivo'+(nZips>1?' '+(z+1)+' de '+nZips:'')+'…';
+      bajar(armarZip(archivos),'Fotos-XV-Jennyfer'+(nZips>1?'-parte-'+(z+1):'')+'.zip');
+    }
+    btn.disabled=false;
+    est.textContent='Listo: '+(total-fallas)+' fotos'+(nZips>1?' en '+nZips+' archivos .zip':'')+'.'+(fallas?' '+fallas+' no se pudieron bajar; intenta otra vez.':'');
+  };
 
   if(clave)cargar();
   setInterval(()=>{if(clave&&ver==='pendiente'&&!document.hidden&&!$('dlg').open)cargar()},15000);
