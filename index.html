@@ -634,12 +634,10 @@ body{
 /* ══════════ MÁS EFECTOS ══════════ */
 /* Portada de entrada: invitación cerrada con dos puertas y sello de cera */
 .intro{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  background:radial-gradient(ellipse 80% 60% at 50% 45%,#4a2f4c,#2D1B2E 70%,#1f1220);transition:opacity .9s ease;
-  -webkit-tap-highlight-color:transparent}
+  background:transparent;transition:opacity .9s ease;-webkit-tap-highlight-color:transparent}
 .intro.fuera{opacity:0;pointer-events:none}
 body.intro-activa{overflow:hidden}
-.tarjeta{position:relative;width:min(78vw,380px,calc(82vh * .68));aspect-ratio:.68;perspective:1400px;
-  transition:transform 1s cubic-bezier(.22,1,.36,1);animation:sobreFlota 3.5s ease-in-out infinite}
+.tarjeta{position:absolute;inset:0;perspective:1800px}
 @keyframes sobreFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .tarjeta-dentro{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#FFFDF9,#F4EADF);
   border:4px solid #D4B896;box-shadow:0 30px 70px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
@@ -656,11 +654,11 @@ body.intro-activa{overflow:hidden}
 .puerta.l{left:0;transform-origin:0 50%}
 .puerta.r{right:0;transform-origin:100% 50%}
 .puerta .cara{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background:linear-gradient(160deg,#7a3456,#5a2440 60%,#4a1d35);border:4px solid #D4B896;box-shadow:inset 0 0 0 7px #5a2440,inset 0 0 0 8px rgba(212,184,150,.65)}
-.puerta.l .cara{border-radius:6px 0 0 6px;border-right-width:2px}
-.puerta.r .cara{border-radius:0 6px 6px 0;border-left-width:2px}
+  background:linear-gradient(160deg,#7a3456,#5a2440 60%,#4a1d35);border:6px solid #D4B896}
+.puerta.l .cara{border-right-width:2px;box-shadow:inset 0 0 0 14px #5a2440,inset 0 0 0 15px rgba(212,184,150,.65),inset -30px 0 40px rgba(0,0,0,.25)}
+.puerta.r .cara{border-left-width:2px;box-shadow:inset 0 0 0 14px #5a2440,inset 0 0 0 15px rgba(212,184,150,.65),inset 30px 0 40px rgba(0,0,0,.25)}
 .puerta .cara::after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);color:rgba(212,184,150,.5);font-size:.8rem}
-.puerta.l .cara::after{left:16px}.puerta.r .cara::after{right:16px}
+.puerta .cara::after{font-size:1rem}.puerta.l .cara::after{left:28px}.puerta.r .cara::after{right:28px}
 .puerta .reverso{position:absolute;inset:0;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;
   background:linear-gradient(180deg,#F6ECE2,#EBDDD0);border:4px solid #D4B896}
 .tarjeta .intro-sello{position:absolute;left:50%;top:50%;z-index:5;width:clamp(72px,22vw,96px);height:clamp(72px,22vw,96px);
@@ -680,14 +678,13 @@ body.intro-activa{overflow:hidden}
 .broche i::before,.broche i::after{content:'';position:absolute;left:50%;width:9px;height:4px;transform:translateX(-50%);border-radius:1px;
   background:linear-gradient(90deg,#B8976E,#F3E3C8,#B8976E)}
 .broche i::before{top:-7px}.broche i::after{bottom:-7px}
-.broche i:nth-child(1){top:7%}.broche i:nth-child(2){top:28.5%}.broche i:nth-child(3){top:71.5%}.broche i:nth-child(4){top:93%}
+.broche i:nth-child(1){top:8%}.broche i:nth-child(2){top:29%}.broche i:nth-child(3){top:71%}.broche i:nth-child(4){top:92%}
 .intro.abierta .broche{opacity:0}
 /* Apertura */
 .intro.abierta .tarjeta{animation:none}
 .intro.abierta .intro-sello{transform:translate(-50%,-50%) scale(1.4);opacity:0}
-.intro.abierta .puerta.l{transform:rotateY(-160deg);transition-delay:.3s}
-.intro.abierta .puerta.r{transform:rotateY(160deg);transition-delay:.3s}
-.intro.acerca .tarjeta{transform:scale(1.08)}
+.intro.abierta .puerta.l{transform:rotateY(-105deg);transition-delay:.3s}
+.intro.abierta .puerta.r{transform:rotateY(105deg);transition-delay:.3s}
 
 /* Barra dorada de avance al hacer scroll */
 .progreso{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9998;pointer-events:none;
@@ -1253,8 +1250,6 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
     const intro=document.createElement('div');
     intro.className='intro';intro.setAttribute('role','button');intro.setAttribute('aria-label','Abrir invitación');intro.tabIndex=0;
     intro.innerHTML='<div class="tarjeta">'+
-      '<div class="tarjeta-dentro"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 42 Q60 34 106 42 M14 42 L26 20 L40 34 L60 8 L80 34 L94 20 L106 42"/><circle cx="26" cy="17" r="2.4"/><circle cx="60" cy="4.5" r="3.2"/><circle cx="94" cy="17" r="2.4"/><circle cx="60" cy="26" r="2.8"/></svg>'+
-      '<small>Mis XV Años</small><strong>Jennyfer</strong><i></i><em>16 · ENERO · 2027</em></div>'+
       '<div class="puerta l"><div class="cara"></div><div class="reverso"></div></div>'+
       '<div class="puerta r"><div class="cara"></div><div class="reverso"></div></div>'+
       '<div class="broche"><i></i><i></i><i></i><i></i></div>'+
@@ -1263,8 +1258,7 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
     const abrir=()=>{
       if(intro.classList.contains('abierta'))return;
       intro.classList.add('abierta');
-      setTimeout(()=>intro.classList.add('acerca'),1300);
-      setTimeout(()=>{intro.classList.add('fuera');document.body.classList.remove('intro-activa')},2400);
+      setTimeout(()=>{intro.classList.add('fuera');document.body.classList.remove('intro-activa')},1500);
       const colores=['#D4B896','#E8CFC5','#6B2D4A','#fff','#F3E3C8'];
       for(let i=0;i<40;i++)setTimeout(()=>{
         const c=document.createElement('div');c.className='confetti-piece';
@@ -1273,8 +1267,8 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
         c.style.width=(5+Math.random()*7)+'px';c.style.height=(8+Math.random()*8)+'px';
         c.style.borderRadius=Math.random()>.5?'50%':'2px';
         document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
-      },1400+i*25);
-      setTimeout(()=>intro.remove(),3400);
+      },900+i*25);
+      setTimeout(()=>intro.remove(),2600);
     };
     intro.addEventListener('click',abrir);
     intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir()});
