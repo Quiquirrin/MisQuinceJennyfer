@@ -607,6 +607,29 @@ body{
 .credit-link:hover{background:rgba(212,184,150,.15)}
 .credit-wa{background:#6B2D4A;border-color:#6B2D4A}
 .credit-wa:hover{background:#862050}
+
+/* ══════════ GALERÍA EN VIVO ══════════ */
+.gal-upload{margin-bottom:2rem}
+.gal-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.8rem;border-radius:999px;cursor:pointer;
+  background:var(--champagne);color:var(--plum);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.06em;
+  box-shadow:0 6px 24px rgba(212,184,150,.25);transition:transform .3s ease,box-shadow .3s ease}
+.gal-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,184,150,.35)}
+.gal-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.gal-btn.busy{opacity:.6;pointer-events:none}
+.gal-status{min-height:1.4em;margin-top:.9rem;font-family:'Inter',sans-serif;font-size:.78rem;color:var(--blush);letter-spacing:.04em}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal-grid button{position:relative;aspect-ratio:1;border:none;padding:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:rgba(255,255,255,.05)}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gal-grid button:hover img{transform:scale(1.06)}
+.gal-grid .nueva{animation:galIn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes galIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.gal-empty{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--text-on-dark-soft);padding:1.5rem 0}
+.gal-lightbox{margin:auto;border:none;padding:0;background:transparent;max-width:94vw;max-height:90vh;overflow:visible}
+.gal-lightbox::backdrop{background:rgba(26,17,24,.92)}
+.gal-lightbox img{display:block;max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.gal-lightbox[open]{animation:creditIn .3s ease-out}
+.gal-lb-close{position:absolute;top:-2.4rem;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
+.gal-lb-close:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
@@ -732,26 +755,23 @@ body{
 <!-- Gallery -->
 <div class="wave-divider wave-divider--dark" style="background:var(--light-bg)"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C200,40 400,0 600,20 C800,40 1000,0 1200,20 L1200,40 L0,40Z"/></svg></div>
 
-<section class="section section--dark">
+<section class="section section--dark" id="galeria">
   <div class="section-head reveal">
     <h2>Galería de Fotos</h2>
     <p>Comparte tus mejores momentos de la noche</p>
   </div>
   <div class="gallery-wrap">
-    <p class="reveal">El día del evento, escanea el código QR para subir tus fotos y videos. Solo los invitados confirmados podrán acceder a la galería.</p>
-    <div class="qr-box reveal">
-      <div class="qr-square">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="2.5"/><line x1="14" y1="14" x2="14" y2="17"/><line x1="14" y1="21" x2="17" y2="21"/></svg>
-      </div>
-      <span>Disponible el día del evento</span>
+    <p class="reveal">Escanea el código QR de tu mesa o toca el botón para compartir tus fotos de la fiesta. ¡Aparecerán aquí al momento para que todos las disfruten!</p>
+    <div class="gal-upload reveal">
+      <label class="gal-btn" for="galInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+        Subir mis fotos
+      </label>
+      <input type="file" id="galInput" accept="image/*" multiple hidden>
+      <p class="gal-status" id="galStatus" role="status" aria-live="polite"></p>
     </div>
-    <div class="mosaic reveal">
-      <div class="mosaic-cell"></div>
-      <div class="mosaic-cell"></div>
-      <div class="mosaic-cell"></div>
-      <div class="mosaic-cell"></div>
-      <div class="mosaic-cell"></div>
-    </div>
+    <div class="gal-grid" id="galGrid"></div>
+    <p class="gal-empty" id="galEmpty">Aún no hay fotos. ¡Sé la primera persona en compartir una!</p>
   </div>
 </section>
 
@@ -777,6 +797,12 @@ body{
   <p>Te esperamos con mucho cariño</p>
   <p class="foot-credit">Diseño web por <button type="button" class="credit-btn" id="creditBtn">Enrique Juárez</button></p>
 </footer>
+
+<!-- Foto en grande -->
+<dialog class="gal-lightbox" id="galLightbox" aria-label="Foto en grande">
+  <button type="button" class="gal-lb-close" id="galLbClose" aria-label="Cerrar">×</button>
+  <img id="galLbImg" alt="Foto de la fiesta">
+</dialog>
 
 <!-- Ventana con datos de contacto del diseñador -->
 <dialog class="credit-dialog" id="creditDialog" aria-labelledby="creditTitle">
@@ -1014,6 +1040,96 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
   document.getElementById('creditBtn').addEventListener('click',function(){d.showModal()});
   document.getElementById('creditClose').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+})();
+
+// Galería en vivo: los invitados suben fotos a Supabase y todos las ven
+(function(){
+  const URL_SB='https://mybaaoekmwgnqklnqqhy.supabase.co';
+  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15YmFhb2VrbXdnbnFrbG5xcWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNzU4ODYsImV4cCI6MjExMDc1MTg4Nn0.I-q7IDyeXvNXnPgCrWe0tH65moB0XGeSrNihYRcy2lM';
+  const BUCKET='xv-jennyfer', CARPETA='fotos', MAX_FOTOS=10, LADO_MAX=1600;
+  const H={apikey:KEY,Authorization:'Bearer '+KEY};
+  const grid=document.getElementById('galGrid'), vacio=document.getElementById('galEmpty');
+  const input=document.getElementById('galInput'), estado=document.getElementById('galStatus');
+  const boton=document.querySelector('.gal-btn');
+  const lb=document.getElementById('galLightbox'), lbImg=document.getElementById('galLbImg');
+  const vistas=new Set();
+  const publica=n=>URL_SB+'/storage/v1/object/public/'+BUCKET+'/'+CARPETA+'/'+encodeURIComponent(n);
+
+  function pintar(lista,alFrente){
+    const nuevas=lista.filter(o=>o.name&&!o.name.startsWith('.')&&!vistas.has(o.name));
+    nuevas.forEach(o=>{
+      vistas.add(o.name);
+      const b=document.createElement('button');
+      b.type='button';
+      if(alFrente)b.className='nueva';
+      const img=document.createElement('img');
+      img.loading='lazy';img.alt='Foto de la fiesta';img.src=publica(o.name);
+      b.appendChild(img);
+      b.addEventListener('click',()=>{lbImg.src=img.src;lb.showModal()});
+      alFrente?grid.prepend(b):grid.appendChild(b);
+    });
+    vacio.style.display=vistas.size?'none':'';
+  }
+
+  async function cargar(primera){
+    try{
+      const r=await fetch(URL_SB+'/storage/v1/object/list/'+BUCKET,{method:'POST',
+        headers:Object.assign({'Content-Type':'application/json'},H),
+        body:JSON.stringify({prefix:CARPETA,limit:1000,offset:0,sortBy:{column:'created_at',order:'desc'}})});
+      if(!r.ok)return;
+      const lista=await r.json();
+      if(primera)pintar(lista,false);else pintar(lista.slice().reverse(),true);
+    }catch(e){}
+  }
+
+  // Reduce la foto en el celular antes de subirla, para que suba y cargue rápido
+  async function reducir(file){
+    try{
+      const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+      const k=Math.min(1,LADO_MAX/Math.max(bmp.width,bmp.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+      const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',.82));
+      if(blob)return blob;
+    }catch(e){}
+    return /^image\/(jpeg|png|webp)$/.test(file.type)?file:null;
+  }
+
+  function nombre(){
+    const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+    return Date.now()+'-'+id+'.jpg';
+  }
+
+  input.addEventListener('change',async function(){
+    let files=[...input.files];input.value='';
+    if(!files.length)return;
+    if(files.length>MAX_FOTOS){files=files.slice(0,MAX_FOTOS);}
+    boton.classList.add('busy');
+    let ok=0;
+    for(let i=0;i<files.length;i++){
+      estado.textContent='Subiendo '+(i+1)+' de '+files.length+'…';
+      const blob=await reducir(files[i]);
+      if(!blob)continue;
+      try{
+        const r=await fetch(URL_SB+'/storage/v1/object/'+BUCKET+'/'+CARPETA+'/'+nombre(),{method:'POST',
+          headers:Object.assign({'Content-Type':blob.type||'image/jpeg','x-upsert':'false'},H),body:blob});
+        if(r.ok)ok++;
+      }catch(e){}
+    }
+    boton.classList.remove('busy');
+    if(ok===files.length)estado.textContent=ok===1?'¡Gracias! Tu foto ya está en la galería.':'¡Gracias! Tus '+ok+' fotos ya están en la galería.';
+    else if(ok>0)estado.textContent='Se subieron '+ok+' de '+files.length+' fotos. Intenta de nuevo con las que faltan.';
+    else estado.textContent='No se pudo subir. Revisa tu conexión e inténtalo otra vez.';
+    if(files.length===MAX_FOTOS&&ok)estado.textContent+=' (Máximo '+MAX_FOTOS+' por vez.)';
+    cargar(false);
+  });
+
+  document.getElementById('galLbClose').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+  cargar(true);
+  setInterval(()=>{if(!document.hidden)cargar(false)},20000);
 })();
 </script>
 </body>
