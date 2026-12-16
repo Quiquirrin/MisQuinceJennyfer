@@ -698,10 +698,28 @@ body.intro-activa{overflow:hidden}
 .section--dark,.msg-sec{position:relative;overflow:hidden}
 .section--dark>*:not(.twinkle),.msg-sec>*:not(.floating-heart){position:relative;z-index:1}
 .msg-sec .floating-heart{color:var(--wine);z-index:0}
+
+/* Botón de música */
+.musica-btn{position:fixed;right:16px;bottom:16px;z-index:9997;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(212,184,150,.6);background:rgba(45,27,46,.85);backdrop-filter:blur(6px);color:#F3E3C8;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s ease}
+.musica-btn:hover{transform:scale(1.08)}
+.musica-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.musica-btn .ondas{display:none;gap:3px;align-items:flex-end;height:18px}
+.musica-btn .ondas i{width:3px;background:#F3E3C8;border-radius:2px;animation:onda 1s ease-in-out infinite}
+.musica-btn .ondas i:nth-child(2){animation-delay:.2s}.musica-btn .ondas i:nth-child(3){animation-delay:.4s}
+@keyframes onda{0%,100%{height:5px}50%{height:18px}}
+.musica-btn.sonando .ondas{display:flex}.musica-btn.sonando svg{display:none}
+.musica-btn.hide-musica{display:none}
 </style>
 </head>
 <body>
 <div class="progreso" id="progreso" aria-hidden="true"></div>
+<audio id="musica" src="musica.mp3" preload="none" loop></audio>
+<button type="button" class="musica-btn hide-musica" id="musicaBtn" aria-label="Reproducir música">
+  <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
 
 <!-- Hero -->
 <section class="hero">
@@ -1269,6 +1287,25 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
       sec.appendChild(h);
     }
   }
+})();
+
+// Música de fondo: empieza al abrir la invitación (los navegadores no permiten que suene sola)
+(function(){
+  const audio=document.getElementById('musica'), btn=document.getElementById('musicaBtn');
+  if(!audio||!btn)return;
+  audio.volume=.4;
+  let lista=false;
+  // Solo muestra el botón si el archivo musica.mp3 existe
+  fetch(audio.getAttribute('src'),{method:'HEAD'}).then(r=>{if(r.ok){lista=true;btn.classList.remove('hide-musica')}}).catch(()=>{});
+  function estado(){const on=!audio.paused;btn.classList.toggle('sonando',on);btn.setAttribute('aria-label',on?'Pausar música':'Reproducir música')}
+  function tocar(){if(!lista)return;audio.play().then(estado).catch(estado)}
+  btn.addEventListener('click',e=>{e.stopPropagation();audio.paused?tocar():(audio.pause(),estado())});
+  audio.addEventListener('play',estado);audio.addEventListener('pause',estado);
+  // Arranca con el primer toque en el sello de entrada (o en la página si no hay portada)
+  const intro=document.querySelector('.intro');
+  // play() se llama directo dentro del toque, como exige Safari en iPhone
+  const arrancar=()=>{if(audio.paused)audio.play().then(estado).catch(()=>{})};
+  if(intro)intro.addEventListener('click',arrancar,{once:true});
 })();
 </script>
 </body>
