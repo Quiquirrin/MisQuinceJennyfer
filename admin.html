@@ -84,16 +84,20 @@ dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
     rechazada:[['✓ Aprobar','btn-ok','aprobada']]
   };
 
+  // Llama a Supabase. Si la clave es incorrecta o hay bloqueo por intentos, cierra la sesión.
+  const MSG={mala:'Clave incorrecta.',bloqueada:'Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.'};
   async function rpc(fn,body){
     const r=await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||'error');}
-    return r.status===204?null:r.json();
+    if(!r.ok)throw new Error('red');
+    const j=await r.json();
+    if(!j.ok){if(MSG[j.error])salir(MSG[j.error]);throw new Error(j.error||'error');}
+    return j;
   }
 
   async function cargar(){
     let lista;
-    try{lista=await rpc('xv_admin_lista',{clave,ver});}
-    catch(e){if(/clave/.test(e.message)){salir('Clave incorrecta.');}return;}
+    try{lista=(await rpc('xv_admin_lista',{clave,ver})).fotos;}
+    catch(e){return;}
     $('login').classList.add('hide');$('panel').classList.remove('hide');
     const grid=$('grid');grid.innerHTML='';
     $('vacio').textContent=VACIO[ver];$('vacio').classList.toggle('hide',lista.length>0);
@@ -169,7 +173,7 @@ dialog img{max-width:94vw;max-height:88vh;border-radius:8px;display:block}
   $('zipBtn').onclick=async()=>{
     const btn=$('zipBtn'),est=$('zipEstado');
     let lista;
-    try{lista=await rpc('xv_admin_lista',{clave,ver:'aprobada'});}catch(e){est.textContent='No se pudo obtener la lista. Intenta de nuevo.';return}
+    try{lista=(await rpc('xv_admin_lista',{clave,ver:'aprobada'})).fotos;}catch(e){est.textContent='No se pudo obtener la lista. Intenta de nuevo.';return}
     if(!lista.length){est.textContent='Todavía no hay fotos aprobadas.';return}
     lista.reverse(); // de la más antigua a la más reciente
     btn.disabled=true;
