@@ -630,9 +630,78 @@ body{
 .gal-lightbox[open]{animation:creditIn .3s ease-out}
 .gal-lb-close{position:absolute;top:-2.4rem;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
 .gal-lb-close:focus:not(:focus-visible){outline:none}
+
+/* ══════════ MÁS EFECTOS ══════════ */
+/* Portada de entrada: "toca para abrir" */
+.intro{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.intro-half{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(ellipse at 100% 50%,#3E2840,#2D1B2E 70%);
+  transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
+.intro-half.l{left:0;border-right:1px solid rgba(212,184,150,.5)}
+.intro-half.r{right:0;transform:scaleX(1);background:radial-gradient(ellipse at 0% 50%,#3E2840,#2D1B2E 70%);border-left:1px solid rgba(212,184,150,.5)}
+.intro.abierta .intro-half.l{transform:translateX(-101%)}
+.intro.abierta .intro-half.r{transform:translateX(101%)}
+.intro-center{position:relative;z-index:2;text-align:center;color:#fff;transition:opacity .5s ease,transform .6s ease}
+.intro.abierta .intro-center{opacity:0;transform:scale(1.15)}
+.intro-sello{width:110px;height:110px;margin:0 auto 1.2rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8a3a5f,#6B2D4A 55%,#4d1f35);
+  box-shadow:0 8px 30px rgba(0,0,0,.45),inset 0 -6px 14px rgba(0,0,0,.3),inset 0 4px 10px rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;border:2px solid rgba(212,184,150,.6);
+  animation:selloLatido 2.2s ease-in-out infinite}
+.intro-sello span{font-family:'Cinzel',serif;font-size:2.6rem;color:#F3E3C8;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+@keyframes selloLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.intro-nombre{font-family:'Cinzel',serif;font-size:1.6rem;letter-spacing:.12em;color:#F3E3C8}
+.intro-toca{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.25em;color:var(--blush);margin-top:.8rem;text-transform:uppercase;
+  animation:tocaParpadeo 2s ease-in-out infinite}
+@keyframes tocaParpadeo{0%,100%{opacity:.45}50%{opacity:1}}
+body.intro-activa{overflow:hidden}
+
+/* Barra dorada de avance al hacer scroll */
+.progreso{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9998;pointer-events:none;
+  background:linear-gradient(90deg,#B8976E,#F3E3C8,#D4B896);transform-origin:0 50%;transform:scaleX(0);
+  box-shadow:0 0 8px rgba(212,184,150,.6)}
+
+/* "XV Años" de la tarjeta con brillo dorado */
+.invite-xv{background:linear-gradient(110deg,var(--wine) 0%,var(--wine) 40%,#D4B896 50%,var(--wine) 60%,var(--wine) 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:goldSweep 5s 1s ease-in-out infinite}
+/* Esquinas doradas que se dibujan en la tarjeta */
+.invite-card{position:relative}
+.esq{position:absolute;width:38px;height:38px;pointer-events:none}
+.esq path{fill:none;stroke:var(--champagne);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .4s ease-out}
+.invite-card.vis .esq path{stroke-dashoffset:0}
+.esq.tl{top:10px;left:10px}.esq.tr{top:10px;right:10px;transform:scaleX(-1)}
+.esq.bl{bottom:10px;left:10px;transform:scaleY(-1)}.esq.br{bottom:10px;right:10px;transform:scale(-1,-1)}
+
+/* Íconos de ceremonia que flotan suavemente */
+.ev.vis .ev-icon{animation:iconPop .6s ease-out,iconFlota 4s .6s ease-in-out infinite}
+.ev:nth-child(2).vis .ev-icon{animation-delay:0s,1.4s}
+@keyframes iconFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px);box-shadow:0 0 18px rgba(212,184,150,.25)}}
+
+/* Contador: bloques con resplandor y segundos que laten */
+.cd2-block{animation:bloqueBrillo 4s ease-in-out infinite}
+.cd2-block:nth-child(2){animation-delay:.5s}.cd2-block:nth-child(3){animation-delay:1s}.cd2-block:nth-child(4){animation-delay:1.5s}
+@keyframes bloqueBrillo{0%,100%{box-shadow:0 2px 10px rgba(107,45,74,.06)}50%{box-shadow:0 4px 22px rgba(212,184,150,.45)}}
+.cd2-icon{display:inline-block;animation:relojMece 3s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes relojMece{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* Paleta de vestimenta que flota */
+.palette.vis .swatch{animation:muestraFlota 3.5s ease-in-out infinite}
+.palette.vis .swatch:nth-child(2){animation-delay:.3s}.palette.vis .swatch:nth-child(3){animation-delay:.6s}
+.palette.vis .swatch:nth-child(4){animation-delay:.9s}.palette.vis .swatch:nth-child(5){animation-delay:1.2s}
+@keyframes muestraFlota{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* Títulos que se asientan al aparecer */
+.section-head.vis h2{animation:tituloEntra 1s cubic-bezier(.22,1,.36,1)}
+@keyframes tituloEntra{from{letter-spacing:.25em;opacity:0}to{opacity:1}}
+
+/* Estrellas en secciones oscuras y corazones en el mensaje */
+.section--dark,.msg-sec{position:relative;overflow:hidden}
+.section--dark>*:not(.twinkle),.msg-sec>*:not(.floating-heart){position:relative;z-index:1}
+.msg-sec .floating-heart{color:var(--wine);z-index:0}
 </style>
 </head>
 <body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 
 <!-- Hero -->
 <section class="hero">
@@ -666,6 +735,10 @@ body{
 
 <section class="section">
   <div class="invite-card reveal">
+    <svg class="esq tl" viewBox="0 0 38 38" aria-hidden="true"><path pathLength="1" d="M2 30 L2 10 Q2 2 10 2 L30 2 M8 22 Q8 8 22 8"/></svg>
+    <svg class="esq tr" viewBox="0 0 38 38" aria-hidden="true"><path pathLength="1" d="M2 30 L2 10 Q2 2 10 2 L30 2 M8 22 Q8 8 22 8"/></svg>
+    <svg class="esq bl" viewBox="0 0 38 38" aria-hidden="true"><path pathLength="1" d="M2 30 L2 10 Q2 2 10 2 L30 2 M8 22 Q8 8 22 8"/></svg>
+    <svg class="esq br" viewBox="0 0 38 38" aria-hidden="true"><path pathLength="1" d="M2 30 L2 10 Q2 2 10 2 L30 2 M8 22 Q8 8 22 8"/></svg>
     <p>Con la satisfacción de ver cristalizado uno de nuestros más grandes anhelos y con la bendición de Dios, tenemos el honor de invitarte a la celebración de los</p>
     <p class="invite-xv">XV Años</p>
     <p>de nuestra hija</p>
@@ -1135,6 +1208,67 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
 
   cargar(true);
   setInterval(()=>{if(!document.hidden)cargar(false)},20000);
+})();
+
+// Más efectos: portada de entrada, barra de avance, estrellas y corazones en secciones
+(function(){
+  const reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barra dorada de avance
+  const barra=document.getElementById('progreso');
+  function avance(){const h=document.documentElement.scrollHeight-innerHeight;barra.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+  addEventListener('scroll',avance,{passive:true});avance();
+
+  // Portada "toca para abrir" (no aparece si llegan desde el QR de la galería)
+  if(!reducir&&!location.hash){
+    const intro=document.createElement('div');
+    intro.className='intro';intro.setAttribute('role','button');intro.setAttribute('aria-label','Abrir invitación');intro.tabIndex=0;
+    intro.innerHTML='<div class="intro-half l"></div><div class="intro-half r"></div>'+
+      '<div class="intro-center"><div class="intro-sello"><span>J</span></div>'+
+      '<p class="intro-nombre">Mis XV Años</p><p class="intro-toca">Toca para abrir</p></div>';
+    document.body.appendChild(intro);document.body.classList.add('intro-activa');
+    const abrir=()=>{
+      if(intro.classList.contains('abierta'))return;
+      intro.classList.add('abierta');document.body.classList.remove('intro-activa');
+      const colores=['#D4B896','#E8CFC5','#6B2D4A','#fff','#F3E3C8'];
+      for(let i=0;i<40;i++)setTimeout(()=>{
+        const c=document.createElement('div');c.className='confetti-piece';
+        c.style.left=Math.random()*100+'%';c.style.background=colores[i%colores.length];
+        c.style.animationDuration=(2+Math.random()*2)+'s';
+        c.style.width=(5+Math.random()*7)+'px';c.style.height=(8+Math.random()*8)+'px';
+        c.style.borderRadius=Math.random()>.5?'50%':'2px';
+        document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
+      },300+i*25);
+      setTimeout(()=>intro.remove(),1500);
+    };
+    intro.addEventListener('click',abrir);
+    intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir()});
+  }
+  if(reducir)return;
+
+  // Estrellas que titilan en las secciones oscuras
+  document.querySelectorAll('.section--dark').forEach(sec=>{
+    for(let i=0;i<10;i++){
+      const t=document.createElement('div');t.className='twinkle';t.textContent='✦';
+      t.style.left=Math.random()*100+'%';t.style.top=Math.random()*100+'%';
+      t.style.fontSize=(.35+Math.random()*.5)+'rem';
+      t.style.animationDuration=(2.5+Math.random()*3)+'s';t.style.animationDelay=(Math.random()*4)+'s';
+      sec.appendChild(t);
+    }
+  });
+
+  // Corazones que suben en la sección del mensaje
+  const msg=document.querySelector('.msg-wrap');
+  if(msg){
+    const sec=msg.closest('section');sec.classList.add('msg-sec');
+    for(let i=0;i<7;i++){
+      const h=document.createElement('div');h.className='floating-heart';h.textContent='♥';
+      h.style.left=(5+Math.random()*90)+'%';h.style.bottom='-20px';
+      h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(Math.random()*8)+'s';
+      h.style.fontSize=(.6+Math.random()*.7)+'rem';
+      sec.appendChild(h);
+    }
+  }
 })();
 </script>
 </body>
