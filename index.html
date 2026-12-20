@@ -14,18 +14,36 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 :root{
-  --plum:#2D1B2E;
-  --plum-mid:#3E2840;
-  --wine:#6B2D4A;
-  --blush:#E8CFC5;
-  --champagne:#D4B896;
+  /* Paleta vino y dorado: cambiar aquí para cambiar todo el sitio */
+  --plum:#3B0D1C;            /* vino profundo (fondos oscuros) */
+  --plum-mid:#561627;
+  --wine:#7A1F33;            /* vino */
+  --wine-hover:#93283F;
+  --wine-light:#9B2C45;
+  --wine-dark:#4E1222;
+  --rose:#C27A86;
+  --blush:#EDD5CC;
+  --champagne:#D6B25E;       /* dorado principal */
+  --gold-light:#F6E7B8;
+  --gold-shine:#FFF6D8;
+  --gold-dark:#B48A3C;
+  --gold-deep:#9C7430;
+  --bronze:#8A6A2C;
+  --card-top:#FFFDF8;
+  --card-bottom:#F6ECDD;
   --warm-white:#FAF7F4;
-  --light-bg:#F3EDE8;
-  --text-dark:#1A1118;
-  --text-mid:#5A4A54;
-  --text-light:#8A7A84;
-  --text-on-dark:#E8DDE0;
-  --text-on-dark-soft:#B8A8B0;
+  --light-bg:#F5EDE8;
+  --text-dark:#1E0E12;
+  --text-mid:#5C4146;
+  --text-light:#7E6368;
+  --text-on-dark:#F0E0DC;
+  --text-on-dark-soft:#C9AEAA;
+  /* Componentes RGB para transparencias: rgba(var(--gold-rgb),.5) */
+  --gold-rgb:214,178,94;
+  --gold-light-rgb:246,231,184;
+  --wine-rgb:122,31,51;
+  --plum-rgb:59,13,28;
+  --ink-rgb:30,14,18;
 }
 
 html{scroll-behavior:smooth}
@@ -284,8 +302,8 @@ body{
 .cd2-block{
   display:flex;flex-direction:column;align-items:center;
   min-width:72px;padding:1rem .5rem;
-  background:rgba(107,45,74,.06);
-  border:1px solid rgba(107,45,74,.12);
+  background:rgba(var(--wine-rgb),.06);
+  border:1px solid rgba(var(--wine-rgb),.12);
   border-radius:10px;
   transition:border-color .4s,transform .4s;
 }
@@ -338,7 +356,7 @@ body{
 .swatch:hover{animation:shimmer .6s ease}
 @keyframes shimmer{
   0%{box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  50%{box-shadow:0 0 20px rgba(212,184,150,.5)}
+  50%{box-shadow:0 0 20px rgba(var(--gold-rgb),.5)}
   100%{box-shadow:0 2px 8px rgba(0,0,0,.08)}
 }
 .dress-note{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--text-light);margin-top:1.5rem}
@@ -361,7 +379,7 @@ body{
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
   transform:translateX(-100%);
 }
-.wa-btn:hover{background:#862050;transform:translateY(-2px);box-shadow:0 6px 20px rgba(107,45,74,.35)}
+.wa-btn:hover{background:var(--wine-hover);transform:translateY(-2px);box-shadow:0 6px 20px rgba(var(--wine-rgb),.35)}
 .wa-btn:hover::after{animation:btnShine .6s ease-out}
 @keyframes btnShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .wa-btn svg{width:20px;height:20px;fill:#fff}
@@ -474,8 +492,8 @@ body{
 
 /* ══════════ GLOWING BORDER on invite card ══════════ */
 @keyframes glowPulse{
-  0%,100%{box-shadow:0 0 0 rgba(212,184,150,0),inset 0 0 0 rgba(212,184,150,0)}
-  50%{box-shadow:0 0 30px rgba(212,184,150,.15),inset 0 0 20px rgba(212,184,150,.05)}
+  0%,100%{box-shadow:0 0 0 rgba(var(--gold-rgb),0),inset 0 0 0 rgba(var(--gold-rgb),0)}
+  50%{box-shadow:0 0 30px rgba(var(--gold-rgb),.15),inset 0 0 20px rgba(var(--gold-rgb),.05)}
 }
 .invite-card.vis{animation:glowPulse 4s ease-in-out infinite}
 
@@ -542,12 +560,12 @@ body{
 .hero-tiara .gem{fill:var(--champagne);opacity:0;animation:gemIn .5s 2s ease-out forwards,gemGlow 2.6s 2.5s ease-in-out infinite}
 @keyframes tiaraDraw{to{stroke-dashoffset:0}}
 @keyframes gemIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-@keyframes gemGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(212,184,150,0))}50%{filter:drop-shadow(0 0 4px rgba(243,227,200,.9))}}
+@keyframes gemGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(var(--gold-rgb),0))}50%{filter:drop-shadow(0 0 4px rgba(var(--gold-light-rgb),.9))}}
 .hero-tiara .gem{transform-box:fill-box;transform-origin:center}
 
 /* Brillo dorado que recorre el nombre */
 .hero-name{
-  background:linear-gradient(110deg,#fff 0%,#fff 42%,#F3E3C8 48%,#D4B896 50%,#F3E3C8 52%,#fff 58%,#fff 100%);
+  background:linear-gradient(110deg,#fff 0%,#fff 42%,var(--gold-light) 48%,var(--champagne) 50%,var(--gold-light) 52%,#fff 58%,#fff 100%);
   background-size:300% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   animation:nameIn 1.4s .6s ease-out forwards,goldSweep 6s 2.4s ease-in-out infinite;
@@ -555,13 +573,13 @@ body{
 @keyframes goldSweep{0%{background-position:100% 0}45%,100%{background-position:0 0}}
 
 /* Estrellas que titilan en la portada */
-.twinkle{position:absolute;color:#F3E3C8;pointer-events:none;opacity:0;z-index:0;
+.twinkle{position:absolute;color:var(--gold-light);pointer-events:none;opacity:0;z-index:0;
   animation:twinkle ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.85;transform:scale(1) rotate(45deg)}}
 
 /* Pétalos que caen en la portada */
 .petal{position:absolute;top:-24px;pointer-events:none;z-index:0;opacity:0;
-  background:linear-gradient(135deg,var(--blush),#C98FA3);
+  background:linear-gradient(135deg,var(--blush),var(--rose));
   border-radius:150% 0 150% 0;
   animation:petalFall linear infinite}
 @keyframes petalFall{
@@ -576,28 +594,28 @@ body{
 
 /* Destellos al tocar la pantalla */
 .tap-spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9999;
-  background:#F3E3C8;box-shadow:0 0 6px #D4B896;
+  background:var(--gold-light);box-shadow:0 0 6px var(--champagne);
   animation:tapSpark .8s ease-out forwards}
 @keyframes tapSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2)}}
 
 /* Brillo en los números del contador */
-.cd-num{text-shadow:0 0 12px rgba(212,184,150,.35)}
+.cd-num{text-shadow:0 0 12px rgba(var(--gold-rgb),.35)}
 
 /* Tarjetas de eventos con resplandor */
 .ev{transition:background .5s ease,transform .5s ease;border-radius:12px}
 .ev:hover{background:rgba(255,255,255,.03);transform:translateY(-3px)}
-.ev:hover .ev-icon{background:rgba(212,184,150,.18);transform:scale(1.08)}
+.ev:hover .ev-icon{background:rgba(var(--gold-rgb),.18);transform:scale(1.08)}
 
 /* Firma del diseño */
 .foot .foot-credit{margin-top:1.6rem;font-size:.78rem;letter-spacing:.06em;opacity:.75}
 .credit-btn{background:none;border:none;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;
-  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(212,184,150,.6)}
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(var(--gold-rgb),.6)}
 .credit-btn:hover,.credit-btn:focus-visible{color:var(--champagne)}
-.credit-dialog{margin:auto;border:1px solid rgba(212,184,150,.35);border-radius:16px;padding:2rem 1.75rem 1.75rem;
+.credit-dialog{margin:auto;border:1px solid rgba(var(--gold-rgb),.35);border-radius:16px;padding:2rem 1.75rem 1.75rem;
   width:min(86vw,340px);background:var(--plum);color:var(--text-on-dark);text-align:center;
   box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .credit-dialog[open]{animation:creditIn .35s cubic-bezier(.22,1,.36,1)}
-.credit-dialog::backdrop{background:rgba(26,17,24,.6);backdrop-filter:blur(3px)}
+.credit-dialog::backdrop{background:rgba(var(--ink-rgb),.6);backdrop-filter:blur(3px)}
 @keyframes creditIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
 .credit-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--blush);font-size:1.5rem;cursor:pointer;line-height:1}
 .credit-close:focus:not(:focus-visible){outline:none}
@@ -605,18 +623,18 @@ body{
 .credit-dialog h3{font-family:'Cinzel',serif;font-weight:400;font-size:1.4rem;letter-spacing:.04em;color:#fff;margin:.2rem 0 .8rem}
 .credit-line{width:40px;height:1px;background:var(--champagne);margin:0 auto 1rem;opacity:.7}
 .credit-txt{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--text-on-dark-soft);margin-bottom:1rem}
-.credit-link{display:block;margin:.5rem 0;padding:.65rem 1rem;border:1px solid rgba(212,184,150,.4);border-radius:999px;
+.credit-link{display:block;margin:.5rem 0;padding:.65rem 1rem;border:1px solid rgba(var(--gold-rgb),.4);border-radius:999px;
   font-family:'Inter',sans-serif;font-size:.8rem;color:#fff;text-decoration:none;transition:background .3s ease;word-break:break-all}
-.credit-link:hover{background:rgba(212,184,150,.15)}
-.credit-wa{background:#6B2D4A;border-color:#6B2D4A}
-.credit-wa:hover{background:#862050}
+.credit-link:hover{background:rgba(var(--gold-rgb),.15)}
+.credit-wa{background:var(--wine);border-color:var(--wine)}
+.credit-wa:hover{background:var(--wine-hover)}
 
 /* ══════════ GALERÍA EN VIVO ══════════ */
 .gal-upload{margin-bottom:2rem}
 .gal-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.8rem;border-radius:999px;cursor:pointer;
   background:var(--champagne);color:var(--plum);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.06em;
-  box-shadow:0 6px 24px rgba(212,184,150,.25);transition:transform .3s ease,box-shadow .3s ease}
-.gal-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,184,150,.35)}
+  box-shadow:0 6px 24px rgba(var(--gold-rgb),.25);transition:transform .3s ease,box-shadow .3s ease}
+.gal-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(var(--gold-rgb),.35)}
 .gal-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .gal-btn.busy{opacity:.6;pointer-events:none}
 .gal-status{min-height:1.4em;margin-top:.9rem;font-family:'Inter',sans-serif;font-size:.78rem;color:var(--blush);letter-spacing:.04em}
@@ -628,7 +646,7 @@ body{
 @keyframes galIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .gal-empty{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--text-on-dark-soft);padding:1.5rem 0}
 .gal-lightbox{margin:auto;border:none;padding:0;background:transparent;max-width:94vw;max-height:90vh;overflow:visible}
-.gal-lightbox::backdrop{background:rgba(26,17,24,.92)}
+.gal-lightbox::backdrop{background:rgba(var(--ink-rgb),.92)}
 .gal-lightbox img{display:block;max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .gal-lightbox[open]{animation:creditIn .3s ease-out}
 .gal-lb-close{position:absolute;top:-2.4rem;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
@@ -642,46 +660,46 @@ body{
 body.intro-activa{overflow:hidden}
 .tarjeta{position:absolute;inset:0;perspective:1800px}
 @keyframes sobreFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.tarjeta-dentro{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#FFFDF9,#F4EADF);
-  border:4px solid #D4B896;box-shadow:0 30px 70px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
-.tarjeta-dentro::before{content:'';position:absolute;inset:10px;border:1px solid rgba(212,184,150,.8);border-radius:3px}
+.tarjeta-dentro{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,var(--card-top),var(--card-bottom));
+  border:4px solid var(--champagne);box-shadow:0 30px 70px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
+.tarjeta-dentro::before{content:'';position:absolute;inset:10px;border:1px solid rgba(var(--gold-rgb),.8);border-radius:3px}
 .tarjeta-dentro svg{width:28%;height:auto}
-.tarjeta-dentro svg path{fill:none;stroke:#B8976E;stroke-width:1.6;stroke-linejoin:round}
-.tarjeta-dentro svg circle{fill:#D4B896}
+.tarjeta-dentro svg path{fill:none;stroke:var(--gold-dark);stroke-width:1.6;stroke-linejoin:round}
+.tarjeta-dentro svg circle{fill:var(--champagne)}
 .tarjeta-dentro small{font-family:'Lora',serif;font-style:italic;color:var(--wine);font-size:clamp(.9rem,3.5vw,1.1rem)}
 .tarjeta-dentro strong{font-family:'Cinzel',serif;font-weight:400;color:var(--plum);font-size:clamp(1.8rem,9vw,2.6rem);letter-spacing:.05em}
-.tarjeta-dentro i{display:block;width:40px;height:1px;background:#D4B896;margin:.3rem 0}
-.tarjeta-dentro em{font-family:'Inter',sans-serif;font-style:normal;color:#8B7355;font-size:clamp(.6rem,2.4vw,.75rem);letter-spacing:.25em}
+.tarjeta-dentro i{display:block;width:40px;height:1px;background:var(--champagne);margin:.3rem 0}
+.tarjeta-dentro em{font-family:'Inter',sans-serif;font-style:normal;color:var(--bronze);font-size:clamp(.6rem,2.4vw,.75rem);letter-spacing:.25em}
 .puerta{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
 .puerta.l{left:0;margin-right:-1px}
 .puerta.r{right:0}
 .puerta .cara{position:absolute;inset:0}
-.puerta.l .cara{background:radial-gradient(ellipse at 100% 50%,#3E2840,#2D1B2E 70%)}
-.puerta.r .cara{background:radial-gradient(ellipse at 0% 50%,#3E2840,#2D1B2E 70%)}
+.puerta.l .cara{background:radial-gradient(ellipse at 100% 50%,var(--plum-mid),var(--plum) 70%)}
+.puerta.r .cara{background:radial-gradient(ellipse at 0% 50%,var(--plum-mid),var(--plum) 70%)}
 .puerta .reverso{display:none}
 .intro-textos{position:absolute;left:0;right:0;top:calc(50% + 70px);z-index:5;text-align:center;transition:opacity .5s ease;pointer-events:none}
-.intro-nombre{font-family:'Cinzel',serif;font-size:1.6rem;letter-spacing:.12em;color:#F3E3C8;
-  display:inline-block;padding:.2rem .8rem;background:radial-gradient(ellipse,#352236 55%,transparent 75%)}
+.intro-nombre{font-family:'Cinzel',serif;font-size:1.6rem;letter-spacing:.12em;color:var(--gold-light);
+  display:inline-block;padding:.2rem .8rem;background:radial-gradient(ellipse,var(--plum-mid) 55%,transparent 75%)}
 .intro-toca{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.25em;color:var(--blush);margin-top:.6rem;text-transform:uppercase;
-  display:inline-block;padding:.3rem 1rem;background:radial-gradient(ellipse,#30202f 55%,transparent 78%);animation:tocaParpadeo 2s ease-in-out infinite}
+  display:inline-block;padding:.3rem 1rem;background:radial-gradient(ellipse,var(--plum) 55%,transparent 78%);animation:tocaParpadeo 2s ease-in-out infinite}
 @keyframes tocaParpadeo{0%,100%{opacity:.45}50%{opacity:1}}
 .intro.abierta .intro-textos{opacity:0}
 .tarjeta .intro-sello{position:absolute;left:50%;top:50%;z-index:5;width:clamp(72px,22vw,96px);height:clamp(72px,22vw,96px);
   transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#8a3a5f,#6B2D4A 55%,#4d1f35);
+  background:radial-gradient(circle at 35% 30%,var(--wine-light),var(--wine) 55%,var(--wine-dark));
   box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.3),inset 0 4px 10px rgba(255,255,255,.12);
-  display:flex;align-items:center;justify-content:center;border:2px solid rgba(212,184,150,.75);transition:transform .5s ease,opacity .5s ease}
-.tarjeta .intro-sello span{font-family:'Cinzel',serif;color:#F3E3C8;font-size:clamp(1.9rem,8vw,2.5rem);text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.tarjeta .intro-sello::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,184,150,.55);animation:selloOnda 2.2s ease-out infinite}
+  display:flex;align-items:center;justify-content:center;border:2px solid rgba(var(--gold-rgb),.75);transition:transform .5s ease,opacity .5s ease}
+.tarjeta .intro-sello span{font-family:'Cinzel',serif;color:var(--gold-light);font-size:clamp(1.9rem,8vw,2.5rem);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.tarjeta .intro-sello::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(var(--gold-rgb),.55);animation:selloOnda 2.2s ease-out infinite}
 @keyframes selloOnda{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
 /* Cierre dorado al centro: línea gruesa con aros tipo broche */
 .broche{position:absolute;top:0;bottom:0;left:50%;width:22px;transform:translateX(-50%);z-index:4;pointer-events:none;transition:opacity .4s ease}
 .broche::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);border-radius:2px;
-  background:linear-gradient(90deg,#B8976E,#F3E3C8 45%,#D4B896 60%,#A8865E);box-shadow:0 0 6px rgba(0,0,0,.35)}
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light) 45%,var(--champagne) 60%,var(--gold-deep));box-shadow:0 0 6px rgba(0,0,0,.35)}
 .broche i{position:absolute;left:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;
-  border:3px solid #D4B896;background:#5a2440;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.25)}
+  border:3px solid var(--champagne);background:var(--plum-mid);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.25)}
 .broche i::before,.broche i::after{content:'';position:absolute;left:50%;width:9px;height:4px;transform:translateX(-50%);border-radius:1px;
-  background:linear-gradient(90deg,#B8976E,#F3E3C8,#B8976E)}
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-dark))}
 .broche i::before{top:-7px}.broche i::after{bottom:-7px}
 .broche i:nth-child(1){top:8%}.broche i:nth-child(2){top:29%}.broche i:nth-child(3){top:71%}.broche i:nth-child(4){top:92%}
 .intro.abierta .broche{opacity:0}
@@ -693,11 +711,11 @@ body.intro-activa{overflow:hidden}
 
 /* Barra dorada de avance al hacer scroll */
 .progreso{position:fixed;top:0;left:0;height:3px;width:100%;z-index:9998;pointer-events:none;
-  background:linear-gradient(90deg,#B8976E,#F3E3C8,#D4B896);transform-origin:0 50%;transform:scaleX(0);
-  box-shadow:0 0 8px rgba(212,184,150,.6)}
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--champagne));transform-origin:0 50%;transform:scaleX(0);
+  box-shadow:0 0 8px rgba(var(--gold-rgb),.6)}
 
 /* "XV Años" de la tarjeta con brillo dorado */
-.invite-xv{background:linear-gradient(110deg,var(--wine) 0%,var(--wine) 40%,#D4B896 50%,var(--wine) 60%,var(--wine) 100%);
+.invite-xv{background:linear-gradient(110deg,var(--wine) 0%,var(--wine) 40%,var(--champagne) 50%,var(--wine) 60%,var(--wine) 100%);
   background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   animation:goldSweep 5s 1s ease-in-out infinite}
 /* Esquinas doradas que se dibujan en la tarjeta */
@@ -711,12 +729,12 @@ body.intro-activa{overflow:hidden}
 /* Íconos de ceremonia que flotan suavemente */
 .ev.vis .ev-icon{animation:iconPop .6s ease-out,iconFlota 4s .6s ease-in-out infinite}
 .ev:nth-child(2).vis .ev-icon{animation-delay:0s,1.4s}
-@keyframes iconFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px);box-shadow:0 0 18px rgba(212,184,150,.25)}}
+@keyframes iconFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px);box-shadow:0 0 18px rgba(var(--gold-rgb),.25)}}
 
 /* Contador: bloques con resplandor y segundos que laten */
 .cd2-block{animation:bloqueBrillo 4s ease-in-out infinite}
 .cd2-block:nth-child(2){animation-delay:.5s}.cd2-block:nth-child(3){animation-delay:1s}.cd2-block:nth-child(4){animation-delay:1.5s}
-@keyframes bloqueBrillo{0%,100%{box-shadow:0 2px 10px rgba(107,45,74,.06)}50%{box-shadow:0 4px 22px rgba(212,184,150,.45)}}
+@keyframes bloqueBrillo{0%,100%{box-shadow:0 2px 10px rgba(var(--wine-rgb),.06)}50%{box-shadow:0 4px 22px rgba(var(--gold-rgb),.45)}}
 .cd2-icon{display:inline-block;animation:relojMece 3s ease-in-out infinite;transform-origin:50% 10%}
 @keyframes relojMece{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 
@@ -737,12 +755,12 @@ body.intro-activa{overflow:hidden}
 
 /* Botón de música */
 .musica-btn{position:fixed;right:16px;bottom:16px;z-index:9997;width:46px;height:46px;border-radius:50%;cursor:pointer;
-  border:1px solid rgba(212,184,150,.6);background:rgba(45,27,46,.85);backdrop-filter:blur(6px);color:#F3E3C8;
+  border:1px solid rgba(var(--gold-rgb),.6);background:rgba(var(--plum-rgb),.85);backdrop-filter:blur(6px);color:var(--gold-light);
   display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s ease}
 .musica-btn:hover{transform:scale(1.08)}
 .musica-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .musica-btn .ondas{display:none;gap:3px;align-items:flex-end;height:18px}
-.musica-btn .ondas i{width:3px;background:#F3E3C8;border-radius:2px;animation:onda 1s ease-in-out infinite}
+.musica-btn .ondas i{width:3px;background:var(--gold-light);border-radius:2px;animation:onda 1s ease-in-out infinite}
 .musica-btn .ondas i:nth-child(2){animation-delay:.2s}.musica-btn .ondas i:nth-child(3){animation-delay:.4s}
 @keyframes onda{0%,100%{height:5px}50%{height:18px}}
 .musica-btn.sonando .ondas{display:flex}.musica-btn.sonando svg{display:none}
@@ -750,7 +768,7 @@ body.intro-activa{overflow:hidden}
 
 /* Frase de la portada */
 .hero-frase{font-family:'Lora',serif;font-style:italic;font-size:clamp(1.15rem,4.2vw,1.5rem);letter-spacing:.02em;
-  background:linear-gradient(110deg,#D4B896 0%,#D4B896 40%,#FBF1DF 50%,#D4B896 60%,#D4B896 100%);background-size:300% 100%;
+  background:linear-gradient(110deg,var(--champagne) 0%,var(--champagne) 40%,var(--gold-shine) 50%,var(--champagne) 60%,var(--champagne) 100%);background-size:300% 100%;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   opacity:0;animation:fadeIn 1s 1.8s ease-out forwards,goldSweep 6s 3s ease-in-out infinite}
 
@@ -877,11 +895,11 @@ body.intro-activa{overflow:hidden}
   <div class="dress">
     <p class="reveal">Formal elegante. Te sugerimos esta paleta:</p>
     <div class="palette reveal">
-      <div class="swatch" style="background:#E8CFC5" data-name="Blush"></div>
-      <div class="swatch" style="background:#D4B896" data-name="Champagne"></div>
-      <div class="swatch" style="background:#2D1B2E" data-name="Ciruela"></div>
-      <div class="swatch" style="background:#1A1118" data-name="Negro"></div>
-      <div class="swatch" style="background:#8B7355" data-name="Bronce"></div>
+      <div class="swatch" style="background:var(--blush)" data-name="Blush"></div>
+      <div class="swatch" style="background:var(--champagne)" data-name="Dorado"></div>
+      <div class="swatch" style="background:var(--wine)" data-name="Vino"></div>
+      <div class="swatch" style="background:var(--text-dark)" data-name="Negro"></div>
+      <div class="swatch" style="background:var(--bronze)" data-name="Bronce"></div>
     </div>
     <p class="dress-note reveal">Favor de no vestir de blanco ni rosa fuerte</p>
   </div>
@@ -1077,7 +1095,7 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
 (function(){
   const foot=document.getElementById('footer');
   let fired=false;
-  const colors=['#D4B896','#E8CFC5','#6B2D4A','#fff','#8B7355'];
+  const colors=['var(--champagne)','var(--gold-light)','var(--wine)','#fff','var(--blush)'];
   const obs=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting&&!fired){
@@ -1273,7 +1291,7 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
       if(intro.classList.contains('abierta'))return;
       intro.classList.add('abierta');
       setTimeout(()=>{intro.classList.add('fuera');document.body.classList.remove('intro-activa')},1600);
-      const colores=['#D4B896','#E8CFC5','#6B2D4A','#fff','#F3E3C8'];
+      const colores=['var(--champagne)','var(--blush)','var(--wine)','#fff','var(--gold-light)'];
       for(let i=0;i<40;i++)setTimeout(()=>{
         const c=document.createElement('div');c.className='confetti-piece';
         c.style.left=Math.random()*100+'%';c.style.background=colores[i%colores.length];
