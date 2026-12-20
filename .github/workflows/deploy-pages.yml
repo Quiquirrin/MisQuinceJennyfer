@@ -22,8 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v4
+      # Publica la invitación de la raíz (index.html, admin.html, musica.mp3)
+      # y además el panel y el visor de sitio/ en /panel/ y /inv/
+      - name: Armar sitio
+        run: |
+          mkdir _site
+          cp index.html admin.html musica.mp3 _site/
+          cp -r sitio/. _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: sitio
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
