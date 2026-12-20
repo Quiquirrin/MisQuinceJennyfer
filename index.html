@@ -360,6 +360,9 @@ body{
   100%{box-shadow:0 2px 8px rgba(0,0,0,.08)}
 }
 .dress-note{font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text-mid);margin-top:1rem}
+.palette:has(.swatch-grande){margin-bottom:2rem}
+.swatch-grande{width:60px;height:60px;border:2px solid rgba(var(--gold-rgb),.7)}
+.swatch-grande::after{font-size:.75rem}
 .dress .dress-formal{font-family:'Lora',serif;font-style:italic;font-size:clamp(1.8rem,7vw,2.4rem);color:var(--wine);letter-spacing:.04em;margin:.5rem 0 0}
 
 /* ══════════ RSVP ══════════ */
@@ -895,6 +898,9 @@ body.intro-activa{overflow:hidden}
   </div>
   <div class="dress">
     <p class="dress-formal reveal">Formal</p>
+    <div class="palette reveal">
+      <div class="swatch swatch-grande" style="background:var(--wine)" data-name="Vino"></div>
+    </div>
     <p class="dress-note reveal">Con mucho cariño les pedimos no vestir de color vino, pues es el color que Jennyfer eligió para su día tan especial.</p>
   </div>
 </section>
