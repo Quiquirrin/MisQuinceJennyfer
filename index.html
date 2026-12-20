@@ -642,19 +642,46 @@ body{
 .gal-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .gal-btn.busy{opacity:.6;pointer-events:none}
 .gal-status{min-height:1.4em;margin-top:.9rem;font-family:'Inter',sans-serif;font-size:.78rem;color:var(--blush);letter-spacing:.04em}
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gal-grid button{position:relative;aspect-ratio:1;border:none;padding:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:rgba(255,255,255,.05)}
-.gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.gal-grid button:hover img{transform:scale(1.06)}
-.gal-grid .nueva{animation:galIn .6s cubic-bezier(.22,1,.36,1)}
+/* Carrusel de fotos aprobadas */
+.gal-car{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(var(--gold-rgb),.35);
+  box-shadow:0 18px 50px rgba(0,0,0,.35);background:rgba(var(--ink-rgb),.6)}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;aspect-ratio:4/3;max-height:72vh}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;border:none;padding:0;
+  background:transparent;cursor:zoom-in;overflow:hidden}
+.gal-slide::before{content:'';position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(22px) brightness(.45);transform:scale(1.1)}
+.gal-slide img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(var(--gold-rgb),.6);
+  background:rgba(var(--plum-rgb),.7);backdrop-filter:blur(4px);color:var(--champagne);font-size:1.5rem;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .3s ease,opacity .3s ease;z-index:2}
+.gal-nav:hover{background:rgba(var(--gold-rgb),.25)}
+.gal-nav:disabled{opacity:0;pointer-events:none}
+.gal-nav.prev{left:10px}.gal-nav.next{right:10px}
+.gal-count{position:absolute;bottom:10px;right:12px;z-index:2;padding:.25rem .7rem;border-radius:999px;background:rgba(var(--plum-rgb),.75);
+  color:var(--champagne);font-family:'Inter',sans-serif;font-size:.75rem;letter-spacing:.08em}
+.gal-thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(var(--gold-rgb),.5) transparent}
+.gal-thumb{flex:0 0 72px;height:72px;border-radius:8px;overflow:hidden;padding:0;border:2px solid transparent;background:rgba(255,255,255,.05);
+  cursor:pointer;opacity:.55;transition:opacity .3s ease,border-color .3s ease,transform .3s ease}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-thumb:hover{opacity:.85}
+.gal-thumb.activa{opacity:1;border-color:var(--champagne);transform:translateY(-2px)}
+.gal-thumb.nueva,.gal-slide.nueva{animation:galIn .6s cubic-bezier(.22,1,.36,1)}
 @keyframes galIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .gal-empty{font-family:'Lora',serif;font-style:italic;font-size:.9rem;color:var(--text-on-dark-soft);padding:1.5rem 0}
-.gal-lightbox{margin:auto;border:none;padding:0;background:transparent;max-width:94vw;max-height:90vh;overflow:visible}
-.gal-lightbox::backdrop{background:rgba(var(--ink-rgb),.92)}
-.gal-lightbox img{display:block;max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.gal-lightbox[open]{animation:creditIn .3s ease-out}
-.gal-lb-close{position:absolute;top:-2.4rem;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
+/* Visor en grande */
+.gal-lightbox{margin:0;width:100vw;height:100vh;max-width:none;max-height:none;border:none;padding:0;background:transparent;overflow:hidden;touch-action:pan-y}
+.gal-lightbox::backdrop{background:rgba(var(--ink-rgb),.94)}
+.gal-lightbox[open]{display:flex;align-items:center;justify-content:center;animation:creditIn .3s ease-out}
+.gal-lightbox img{max-width:94vw;max-height:86vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:opacity .25s ease}
+.gal-lb-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:2.2rem;cursor:pointer;line-height:1;z-index:2}
 .gal-lb-close:focus:not(:focus-visible){outline:none}
+.gal-lightbox .gal-nav{position:fixed}
+.gal-lb-count{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:var(--champagne);font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.1em}
+/* Dificultar descargas: sin arrastrar, sin menú de "guardar imagen", sin selección */
+.gal-car,.gal-thumbs,.gal-lightbox{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gal-car img,.gal-thumbs img,.gal-lightbox img{pointer-events:none;-webkit-user-drag:none;user-drag:none}
+.gal-oculta .gal-car img,.gal-oculta .gal-thumbs img,.gal-oculta .gal-lightbox img,.gal-oculta .gal-slide::before{filter:blur(28px)}
+@media print{#galeria,.gal-lightbox{display:none!important}}
 
 /* ══════════ MÁS EFECTOS ══════════ */
 /* Portada de entrada: invitación cerrada con dos puertas y sello de cera */
@@ -923,7 +950,13 @@ body.intro-activa{overflow:hidden}
       <input type="file" id="galInput" accept="image/*" multiple hidden>
       <p class="gal-status" id="galStatus" role="status" aria-live="polite"></p>
     </div>
-    <div class="gal-grid" id="galGrid"></div>
+    <div class="gal-car" id="galCar" hidden>
+      <div class="gal-track" id="galTrack" aria-label="Fotos de la fiesta"></div>
+      <button type="button" class="gal-nav prev" id="galPrev" aria-label="Foto anterior">‹</button>
+      <button type="button" class="gal-nav next" id="galNext" aria-label="Foto siguiente">›</button>
+      <span class="gal-count" id="galCount"></span>
+    </div>
+    <div class="gal-thumbs" id="galThumbs"></div>
     <p class="gal-empty" id="galEmpty">Aún no hay fotos. ¡Sé la primera persona en compartir una!</p>
   </div>
 </section>
@@ -954,7 +987,10 @@ body.intro-activa{overflow:hidden}
 <!-- Foto en grande -->
 <dialog class="gal-lightbox" id="galLightbox" aria-label="Foto en grande">
   <button type="button" class="gal-lb-close" id="galLbClose" aria-label="Cerrar">×</button>
-  <img id="galLbImg" alt="Foto de la fiesta">
+  <button type="button" class="gal-nav prev" id="galLbPrev" aria-label="Foto anterior">‹</button>
+  <img id="galLbImg" alt="Foto de la fiesta" draggable="false">
+  <button type="button" class="gal-nav next" id="galLbNext" aria-label="Foto siguiente">›</button>
+  <span class="gal-lb-count" id="galLbCount"></span>
 </dialog>
 
 <!-- Ventana con datos de contacto del diseñador -->
@@ -1179,27 +1215,115 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
   const BUCKET='xv-jennyfer', MAX_FOTOS=10;
   const GRANDE={lado:1920,calidad:.8}, MINI={lado:480,calidad:.7};
   const H={apikey:KEY,Authorization:'Bearer '+KEY};
-  const grid=document.getElementById('galGrid'), vacio=document.getElementById('galEmpty');
+  const car=document.getElementById('galCar'), track=document.getElementById('galTrack'), thumbs=document.getElementById('galThumbs');
+  const cuenta=document.getElementById('galCount'), prevB=document.getElementById('galPrev'), nextB=document.getElementById('galNext');
+  const vacio=document.getElementById('galEmpty');
   const input=document.getElementById('galInput'), estado=document.getElementById('galStatus');
   const boton=document.querySelector('.gal-btn');
   const lb=document.getElementById('galLightbox'), lbImg=document.getElementById('galLbImg');
   const vistas=new Set();
   const publica=ruta=>URL_SB+'/storage/v1/object/public/'+BUCKET+'/'+ruta;
 
-  function pintar(lista,alFrente){
-    lista.filter(f=>!vistas.has(f.id)).forEach(f=>{
-      vistas.add(f.id);
-      const b=document.createElement('button');
-      b.type='button';
-      if(alFrente)b.className='nueva';
-      const img=document.createElement('img');
-      img.loading='lazy';img.alt='Foto de la fiesta';img.src=publica(f.mini);
-      b.appendChild(img);
-      b.addEventListener('click',()=>{lbImg.src=publica(f.grande);lb.showModal()});
-      alFrente?grid.prepend(b):grid.appendChild(b);
-    });
-    vacio.style.display=vistas.size?'none':'';
+  const fotos=[], slides=[], minis=[];   // misma posición en los tres arreglos (más reciente primero)
+  let actual=0, enVisor=-1;
+
+  function imagen(src,lazy){
+    const img=document.createElement('img');
+    img.alt='Foto de la fiesta';img.draggable=false;img.src=src;
+    if(lazy)img.loading='lazy';
+    return img;
   }
+
+  function pintar(lista,alFrente){
+    const nuevas=lista.filter(f=>!vistas.has(f.id));
+    if(!nuevas.length)return;
+    const idActual=fotos[actual]&&fotos[actual].id;
+    nuevas.forEach(f=>{
+      vistas.add(f.id);
+      const s=document.createElement('button');
+      s.type='button';s.className='gal-slide'+(alFrente?' nueva':'');
+      s.style.setProperty('--bg','url("'+publica(f.mini)+'")');
+      s.appendChild(imagen(publica(f.grande),true));
+      s.addEventListener('click',()=>abrir(fotos.indexOf(f)));
+      const t=document.createElement('button');
+      t.type='button';t.className='gal-thumb'+(alFrente?' nueva':'');t.setAttribute('aria-label','Ver foto');
+      t.appendChild(imagen(publica(f.mini),true));
+      t.addEventListener('click',()=>ir(fotos.indexOf(f)));
+      if(alFrente){fotos.unshift(f);slides.unshift(s);minis.unshift(t);track.prepend(s);thumbs.prepend(t)}
+      else{fotos.push(f);slides.push(s);minis.push(t);track.appendChild(s);thumbs.appendChild(t)}
+    });
+    car.hidden=false;
+    vacio.style.display='none';
+    // Si llegan fotos nuevas mientras alguien mira, no le cambiamos la foto que está viendo
+    if(idActual){actual=fotos.findIndex(f=>f.id===idActual);ir(actual,true)}else marcar(0);
+  }
+
+  function ir(i,inmediato){
+    i=Math.max(0,Math.min(fotos.length-1,i));
+    track.style.scrollBehavior=inmediato?'auto':'';
+    track.scrollLeft=i*track.clientWidth;
+    track.style.scrollBehavior='';
+    marcar(i);
+  }
+
+  function marcar(i){
+    actual=i;
+    minis.forEach((t,k)=>t.classList.toggle('activa',k===i));
+    cuenta.textContent=(i+1)+' / '+fotos.length;
+    prevB.disabled=i===0;nextB.disabled=i===fotos.length-1;
+    const t=minis[i];
+    if(t)thumbs.scrollLeft=t.offsetLeft-thumbs.offsetLeft-(thumbs.clientWidth-t.offsetWidth)/2;
+  }
+
+  let rafScroll=0;
+  track.addEventListener('scroll',()=>{
+    cancelAnimationFrame(rafScroll);
+    rafScroll=requestAnimationFrame(()=>{
+      const i=Math.round(track.scrollLeft/track.clientWidth);
+      if(i!==actual&&fotos[i])marcar(i);
+    });
+  },{passive:true});
+  prevB.addEventListener('click',()=>ir(actual-1));
+  nextB.addEventListener('click',()=>ir(actual+1));
+  addEventListener('resize',()=>ir(actual,true));
+
+  // Visor en grande con flechas, teclado y deslizar
+  const lbPrev=document.getElementById('galLbPrev'), lbNext=document.getElementById('galLbNext'), lbCuenta=document.getElementById('galLbCount');
+  function abrir(i){
+    if(i<0||!fotos[i])return;
+    enVisor=i;
+    lbImg.src=publica(fotos[i].grande);
+    lbCuenta.textContent=(i+1)+' / '+fotos.length;
+    lbPrev.disabled=i===0;lbNext.disabled=i===fotos.length-1;
+    if(!lb.open)lb.showModal();
+  }
+  function moverVisor(d){const i=enVisor+d;if(fotos[i]){abrir(i);ir(i,true)}}
+  lbPrev.addEventListener('click',e=>{e.stopPropagation();moverVisor(-1)});
+  lbNext.addEventListener('click',e=>{e.stopPropagation();moverVisor(1)});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moverVisor(-1);if(e.key==='ArrowRight')moverVisor(1)});
+  let x0=null;
+  lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>50)moverVisor(dx<0?1:-1);
+  });
+
+  // Dificultar descargas: sin clic derecho, sin arrastrar, sin imprimir y borroso al cambiar de ventana.
+  // (Una captura de pantalla no se puede impedir desde una página web.)
+  [car,thumbs,lb].forEach(el=>{
+    el.addEventListener('contextmenu',e=>e.preventDefault());
+    el.addEventListener('dragstart',e=>e.preventDefault());
+  });
+  document.addEventListener('keydown',e=>{
+    const k=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'))e.preventDefault();
+  });
+  document.addEventListener('keyup',e=>{
+    if(e.key==='PrintScreen'&&navigator.clipboard)navigator.clipboard.writeText('').catch(()=>{});
+  });
+  addEventListener('blur',()=>document.documentElement.classList.add('gal-oculta'));
+  addEventListener('focus',()=>document.documentElement.classList.remove('gal-oculta'));
 
   async function cargar(primera){
     try{
@@ -1262,6 +1386,7 @@ const FECHA_EVENTO=new Date('2027-01-16T14:45:00-06:00').getTime();
 
   document.getElementById('galLbClose').addEventListener('click',()=>lb.close());
   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('close',()=>{enVisor=-1});
 
   cargar(true);
   setInterval(()=>{if(!document.hidden)cargar(false)},20000);
