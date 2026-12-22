@@ -623,17 +623,16 @@ body{
 @keyframes creditIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
 .credit-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--blush);font-size:1.5rem;cursor:pointer;line-height:1}
 .credit-close:focus:not(:focus-visible){outline:none}
-.credit-pre{font-family:'Lora',serif;font-style:italic;color:var(--blush);font-size:.9rem}
 .credit-dialog h3{font-family:'Cinzel',serif;font-weight:400;font-size:1.4rem;letter-spacing:.04em;line-height:1.3;text-wrap:balance;color:#fff;margin:.2rem 0 .8rem}
 .credit-line{width:40px;height:1px;background:var(--champagne);margin:0 auto 1rem;opacity:.7}
 .credit-txt{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--text-on-dark-soft);margin-bottom:1rem}
-.credit-link{display:flex;align-items:center;gap:.85rem;margin:.6rem 0;padding:.6rem .9rem;border:1px solid rgba(var(--gold-rgb),.4);border-radius:14px;
-  font-family:'Inter',sans-serif;color:#fff;text-align:left;text-decoration:none;transition:background .3s ease}
+.credit-link{display:flex;align-items:center;justify-content:center;gap:.6rem;width:min(100%,224px);margin:.5rem auto;padding:.4rem .6rem;border:1px solid rgba(var(--gold-rgb),.4);border-radius:12px;
+  font-family:'Inter',sans-serif;color:#fff;text-align:center;text-decoration:none;transition:background .3s ease}
 .credit-link:hover{background:rgba(var(--gold-rgb),.15)}
-.credit-link svg{flex:none;width:26px;height:26px;fill:var(--champagne)}
+.credit-link svg{flex:none;width:20px;height:20px;fill:var(--champagne)}
 .credit-link .credit-globo{fill:none;stroke:var(--champagne);stroke-width:1.6}
-.credit-link small{display:block;margin-bottom:.1rem;font-size:.75rem;color:var(--text-on-dark-soft)}
-.credit-link b{display:block;font-size:.85rem;font-weight:500;line-height:1.35}
+.credit-link small{display:block;font-size:.75rem;line-height:1.4;color:var(--text-on-dark-soft)}
+.credit-link b{display:block;font-size:.78rem;font-weight:500;line-height:1.35}
 
 /* ══════════ GALERÍA EN VIVO ══════════ */
 .gal-upload{margin-bottom:2rem}
@@ -998,7 +997,6 @@ body.intro-activa{overflow:hidden}
 <!-- Ventana con datos de contacto del diseñador -->
 <dialog class="credit-dialog" id="creditDialog" aria-labelledby="creditTitle">
   <button type="button" class="credit-close" id="creditClose" aria-label="Cerrar">×</button>
-  <p class="credit-pre">Invitación exclusiva de</p>
   <h3 id="creditTitle">Invitaciones Digitales Luna</h3>
   <div class="credit-line"></div>
   <p class="credit-txt">¿Te gustó esta invitación? Síguenos y encarga la tuya</p>
