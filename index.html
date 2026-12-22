@@ -611,9 +611,9 @@ body{
 .ev:hover .ev-icon{background:rgba(var(--gold-rgb),.18);transform:scale(1.08)}
 
 /* Firma del diseño */
-.foot .foot-credit{margin-top:1.6rem;font-size:.78rem;letter-spacing:.06em;opacity:.75}
-.credit-btn{background:none;border:none;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;
-  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(var(--gold-rgb),.6)}
+.foot .foot-credit{margin-top:1.6rem;font-size:.78rem;letter-spacing:.06em;line-height:1.7}
+.credit-btn{background:none;border:none;padding:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;cursor:pointer;text-wrap:balance}
+.credit-cta{color:var(--champagne);white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(var(--gold-rgb),.6)}
 .credit-btn:hover,.credit-btn:focus-visible{color:var(--champagne)}
 .credit-dialog{margin:auto;border:1px solid rgba(var(--gold-rgb),.35);border-radius:16px;padding:2rem 1.75rem 1.75rem;
   width:min(86vw,340px);background:var(--plum);color:var(--text-on-dark);text-align:center;
@@ -624,7 +624,7 @@ body{
 .credit-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--blush);font-size:1.5rem;cursor:pointer;line-height:1}
 .credit-close:focus:not(:focus-visible){outline:none}
 .credit-pre{font-family:'Lora',serif;font-style:italic;color:var(--blush);font-size:.9rem}
-.credit-dialog h3{font-family:'Cinzel',serif;font-weight:400;font-size:1.4rem;letter-spacing:.04em;color:#fff;margin:.2rem 0 .8rem}
+.credit-dialog h3{font-family:'Cinzel',serif;font-weight:400;font-size:1.4rem;letter-spacing:.04em;line-height:1.3;text-wrap:balance;color:#fff;margin:.2rem 0 .8rem}
 .credit-line{width:40px;height:1px;background:var(--champagne);margin:0 auto 1rem;opacity:.7}
 .credit-txt{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--text-on-dark-soft);margin-bottom:1rem}
 .credit-link{display:block;margin:.5rem 0;padding:.65rem 1rem;border:1px solid rgba(var(--gold-rgb),.4);border-radius:999px;
@@ -981,7 +981,7 @@ body.intro-activa{overflow:hidden}
 <footer class="foot" id="footer">
   <span class="foot-hashtag" id="hashtag">#LosXVDeJennyfer</span>
   <p>Te esperamos con mucho cariño</p>
-  <p class="foot-credit">Diseño y desarrollo por <button type="button" class="credit-btn" id="creditBtn">Enrique Juárez</button></p>
+  <p class="foot-credit"><button type="button" class="credit-btn" id="creditBtn" aria-haspopup="dialog">Invitación exclusiva de Invitaciones Digitales Luna — <span class="credit-cta">Encarga la tuya aquí&nbsp;↗</span></button></p>
 </footer>
 
 <!-- Foto en grande -->
@@ -996,12 +996,12 @@ body.intro-activa{overflow:hidden}
 <!-- Ventana con datos de contacto del diseñador -->
 <dialog class="credit-dialog" id="creditDialog" aria-labelledby="creditTitle">
   <button type="button" class="credit-close" id="creditClose" aria-label="Cerrar">×</button>
-  <p class="credit-pre">Diseño y desarrollo</p>
-  <h3 id="creditTitle">Enrique Juárez</h3>
+  <p class="credit-pre">Invitación exclusiva de</p>
+  <h3 id="creditTitle">Invitaciones Digitales Luna</h3>
   <div class="credit-line"></div>
   <p class="credit-txt">¿Te gustó esta invitación?</p>
-  <a class="credit-link" href="https://invitaciones-digitales-luna.vercel.app/" target="_blank" rel="noopener">Haz clic aquí</a>
-  <a class="credit-link credit-wa" href="https://wa.me/522217882926?text=%C2%A1Hola%20Enrique%21%20Vi%20la%20invitaci%C3%B3n%20de%20los%20XV%20de%20Jennyfer%20y%20me%20gustar%C3%ADa%20pedir%20un%20presupuesto%20para%20un%20dise%C3%B1o%20web." target="_blank" rel="noopener">WhatsApp&nbsp; 221 788 2926</a>
+  <a class="credit-link" href="https://invitaciones-digitales-luna.vercel.app/" target="_blank" rel="noopener">Visita nuestra página&nbsp;↗</a>
+  <a class="credit-link credit-wa" href="https://wa.me/522217882926?text=%C2%A1Hola%21%20Vi%20la%20invitaci%C3%B3n%20de%20los%20XV%20de%20Jennyfer%20y%20me%20gustar%C3%ADa%20encargar%20la%20m%C3%ADa." target="_blank" rel="noopener">WhatsApp&nbsp; 221 788 2926</a>
 </dialog>
 
 <script>
