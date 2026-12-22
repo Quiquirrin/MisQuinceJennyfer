@@ -632,6 +632,12 @@ body{
 .credit-link:hover{background:rgba(var(--gold-rgb),.15)}
 .credit-wa{background:var(--wine);border-color:var(--wine)}
 .credit-wa:hover{background:var(--wine-hover)}
+.credit-row{display:flex;align-items:center;gap:.6rem;margin-top:.5rem}
+.credit-row .credit-wa{flex:1;margin:0;padding-inline:.25rem;white-space:nowrap}
+.credit-fb{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(var(--gold-rgb),.4);border-radius:50%;
+  color:var(--champagne);transition:background .3s ease}
+.credit-fb:hover{background:rgba(var(--gold-rgb),.15)}
+.credit-fb svg{width:20px;height:20px;fill:currentColor}
 
 /* ══════════ GALERÍA EN VIVO ══════════ */
 .gal-upload{margin-bottom:2rem}
@@ -1001,7 +1007,12 @@ body.intro-activa{overflow:hidden}
   <div class="credit-line"></div>
   <p class="credit-txt">¿Te gustó esta invitación?</p>
   <a class="credit-link" href="https://invitaciones-digitales-luna.vercel.app/" target="_blank" rel="noopener">Visita nuestra página&nbsp;↗</a>
-  <a class="credit-link credit-wa" href="https://wa.me/522217882926?text=%C2%A1Hola%21%20Vi%20la%20invitaci%C3%B3n%20de%20los%20XV%20de%20Jennyfer%20y%20me%20gustar%C3%ADa%20encargar%20la%20m%C3%ADa." target="_blank" rel="noopener">WhatsApp&nbsp; 221 788 2926</a>
+  <div class="credit-row">
+    <a class="credit-link credit-wa" href="https://wa.me/522217882926?text=%C2%A1Hola%21%20Vi%20la%20invitaci%C3%B3n%20de%20los%20XV%20de%20Jennyfer%20y%20me%20gustar%C3%ADa%20encargar%20la%20m%C3%ADa." target="_blank" rel="noopener">WhatsApp&nbsp; 221 788 2926</a>
+    <a class="credit-fb" href="https://www.facebook.com/profile.php?id=61597536286251" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+    </a>
+  </div>
 </dialog>
 
 <script>
